@@ -1,16 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { AuthService } from '@core/services/auth';
 import { getCognitoErrorKey } from '@core/utils/cognito-errors';
-import { Icon } from '@shared/components/icon/icon';
 import { AppLogo } from '@shared/components/app-logo/app-logo';
 import { Button } from '@shared/components/button/button';
+import { AppInput } from '@shared/components/input/input';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, RouterLink, TranslocoDirective, Icon, AppLogo, Button],
+  imports: [RouterLink, TranslocoDirective, AppLogo, Button, AppInput],
   templateUrl: './login.html',
   styleUrl: './login.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -21,7 +20,6 @@ export class Login {
 
   readonly email = signal('');
   readonly password = signal('');
-  readonly showPassword = signal(false);
   readonly rememberMe = signal(false);
   readonly loading = signal(false);
   readonly errorKey = signal('');
@@ -29,7 +27,10 @@ export class Login {
 
   readonly emailValid = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email()));
 
-  readonly Icon = Icon;
+  readonly emailState = computed(() => {
+    if (!this.emailTouched()) return 'default' as const;
+    return this.emailValid() ? 'valid' as const : 'error' as const;
+  });
 
   async onSubmit(): Promise<void> {
     this.loading.set(true);

@@ -6,10 +6,12 @@ import { AuthService } from '@core/services/auth';
 import { getCognitoErrorKey } from '@core/utils/cognito-errors';
 import { Icon } from '@shared/components/icon/icon';
 import { AppLogo } from '@shared/components/app-logo/app-logo';
+import { Button } from '@shared/components/button/button';
+import { AppInput } from '@shared/components/input/input';
 
 @Component({
   selector: 'app-reset-password',
-  imports: [FormsModule, RouterLink, TranslocoDirective, Icon, AppLogo],
+  imports: [FormsModule, RouterLink, TranslocoDirective, Icon, AppLogo, Button, AppInput],
   templateUrl: './reset-password.html',
   styleUrl: './reset-password.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -23,8 +25,6 @@ export class ResetPassword {
   readonly code = signal('');
   readonly newPassword = signal('');
   readonly confirmPassword = signal('');
-  readonly showPassword = signal(false);
-  readonly showConfirmPassword = signal(false);
   readonly loading = signal(false);
   readonly errorKey = signal('');
 

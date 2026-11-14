@@ -9,18 +9,12 @@
 
     <!-- Switch Accedi / Registrati -->
     <div class="flex bg-surface rounded-lg p-1 gap-1">
-      <button
-        type="button"
-        routerLink="/login"
-        class="flex-1 h-9 rounded-md text-[13px] font-medium text-secondary hover:text-primary hover:bg-white/60 transition-all"
-      >
+      <button type="button" routerLink="/login"
+        class="flex-1 h-9 rounded-md text-[13px] font-medium text-secondary hover:text-primary hover:bg-white/60 transition-all">
         {{ t('auth.tab.login') }}
       </button>
-      <button
-        type="button"
-        routerLink="/register"
-        class="flex-1 h-9 rounded-md text-[13px] font-semibold bg-white text-primary shadow-sm transition-all"
-      >
+      <button type="button" routerLink="/register"
+        class="flex-1 h-9 rounded-md text-[13px] font-semibold bg-white text-primary shadow-sm transition-all">
         {{ t('auth.tab.register') }}
       </button>
     </div>
@@ -56,40 +50,26 @@
     }
 
     <!-- Email -->
-    <div class="flex flex-col gap-1.5">
-      <label class="text-[13px] font-medium text-primary">{{ t('auth.field.email') }}</label>
-      <input
-        type="email"
-        [ngModel]="email()"
-        (ngModelChange)="email.set($event)"
-        (blur)="emailTouched.set(true)"
-        [placeholder]="t('auth.field.email_placeholder')"
-        [class]="'h-11 px-3 border rounded-lg bg-white text-primary text-sm outline-none transition-colors w-full ' +
-          (emailTouched() && !emailValid() ? 'border-danger focus:border-danger' :
-           emailTouched() && emailValid() ? 'border-success focus:border-success' :
-           'border-border-input focus:border-brand')"
-      />
-      @if (emailTouched() && !emailValid()) {
-        <span class="text-[12px] text-danger">{{ t('auth.error.email_invalid') }}</span>
-      }
-    </div>
+    <app-input
+      type="email"
+      [value]="email()"
+      [label]="t('auth.field.email')"
+      [placeholder]="t('auth.field.email_placeholder')"
+      [state]="emailState()"
+      [errorMessage]="t('auth.error.email_invalid')"
+      (valueChange)="email.set($event)"
+      (blurred)="emailTouched.set(true)"
+    />
 
     <!-- Password -->
     <div class="flex flex-col gap-1.5">
-      <label class="text-[13px] font-medium text-primary">{{ t('auth.field.password') }}</label>
-      <div class="relative">
-        <input
-          [type]="showPassword() ? 'text' : 'password'"
-          [ngModel]="password()"
-          (ngModelChange)="password.set($event)"
-          [placeholder]="t('auth.field.password_min_placeholder')"
-          class="h-11 px-3 pr-12 border border-border-input rounded-lg bg-white text-primary text-sm outline-none focus:border-brand transition-colors w-full"
-        />
-        <button type="button" (click)="showPassword.set(!showPassword())" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-secondary hover:text-primary">
-          <app-icon [icon]="Icon.Eye" [size]="18" [strokeWidth]="1.8" />
-        </button>
-      </div>
-
+      <app-input
+        type="password"
+        [value]="password()"
+        [label]="t('auth.field.password')"
+        [placeholder]="t('auth.field.password_min_placeholder')"
+        (valueChange)="password.set($event)"
+      />
       @if (showPwdRequirements()) {
         <ul class="flex flex-col gap-1 mt-1">
           <li class="flex items-center gap-1.5 text-[12px]" [class]="pwdHasMinLength() ? 'text-success' : 'text-secondary'">
@@ -117,21 +97,13 @@
     </div>
 
     <!-- Conferma Password -->
-    <div class="flex flex-col gap-1.5">
-      <label class="text-[13px] font-medium text-primary">{{ t('auth.field.confirm_password') }}</label>
-      <div class="relative">
-        <input
-          [type]="showConfirmPassword() ? 'text' : 'password'"
-          [ngModel]="confirmPassword()"
-          (ngModelChange)="confirmPassword.set($event)"
-          [placeholder]="t('auth.field.confirm_password_placeholder')"
-          class="h-11 px-3 pr-12 border border-border-input rounded-lg bg-white text-primary text-sm outline-none focus:border-brand transition-colors w-full"
-        />
-        <button type="button" (click)="showConfirmPassword.set(!showConfirmPassword())" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-secondary hover:text-primary">
-          <app-icon [icon]="Icon.Eye" [size]="18" [strokeWidth]="1.8" />
-        </button>
-      </div>
-    </div>
+    <app-input
+      type="password"
+      [value]="confirmPassword()"
+      [label]="t('auth.field.confirm_password')"
+      [placeholder]="t('auth.field.confirm_password_placeholder')"
+      (valueChange)="confirmPassword.set($event)"
+    />
 
     <!-- Submit -->
     <app-button

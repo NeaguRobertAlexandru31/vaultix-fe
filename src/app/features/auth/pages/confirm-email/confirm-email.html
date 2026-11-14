@@ -44,14 +44,14 @@
 
     <p class="text-[13px] text-secondary m-0">
       {{ t('auth.confirm_email.resend_prompt') }}
-      <button
-        type="button"
-        (click)="onResend()"
+      <app-button
+        variant="link"
         [disabled]="resending()"
-        class="text-primary bg-transparent border-none p-0 cursor-pointer text-[13px] hover:underline disabled:opacity-50 disabled:hover:no-underline disabled:cursor-not-allowed"
+        [loading]="resending()"
+        (clicked)="onResend()"
       >
         {{ resending() ? t('auth.confirm_email.resend_loading') : t('auth.confirm_email.resend') }}
-      </button>
+      </app-button>
     </p>
 
   </div>
