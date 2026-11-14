@@ -24,12 +24,24 @@ export class ResetPassword {
   readonly newPassword = signal('');
   readonly confirmPassword = signal('');
   readonly showPassword = signal(false);
+  readonly showConfirmPassword = signal(false);
   readonly loading = signal(false);
   readonly errorKey = signal('');
 
   readonly codeValid = computed(() => this.code().length === 6);
+
+  readonly pwdHasMinLength = computed(() => this.newPassword().length >= 8);
+  readonly pwdHasLower = computed(() => /[a-z]/.test(this.newPassword()));
+  readonly pwdHasUpper = computed(() => /[A-Z]/.test(this.newPassword()));
+  readonly pwdHasNumber = computed(() => /[0-9]/.test(this.newPassword()));
+  readonly pwdHasSpecial = computed(() => /[^a-zA-Z0-9]/.test(this.newPassword()));
+  readonly pwdValid = computed(
+    () => this.pwdHasMinLength() && this.pwdHasLower() && this.pwdHasUpper() && this.pwdHasNumber() && this.pwdHasSpecial(),
+  );
+  readonly showPwdRequirements = computed(() => this.newPassword().length > 0);
+
   readonly formValid = computed(
-    () => this.codeValid() && this.newPassword().length > 0 && this.newPassword() === this.confirmPassword(),
+    () => this.codeValid() && this.pwdValid() && this.newPassword() === this.confirmPassword(),
   );
 
   readonly Icon = Icon;

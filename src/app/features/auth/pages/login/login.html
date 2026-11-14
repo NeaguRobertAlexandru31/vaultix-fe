@@ -96,7 +96,7 @@
       type="button"
       (click)="onSubmit()"
       [disabled]="!emailValid() || !password() || loading()"
-      class="h-11 w-full bg-brand text-white text-sm font-semibold rounded-lg flex items-center justify-center hover:bg-brand-hover transition-colors disabled:opacity-50 cursor-pointer"
+      class="h-11 w-full bg-brand text-white text-sm font-semibold rounded-lg flex items-center justify-center hover:bg-brand-hover transition-colors disabled:opacity-50 disabled:hover:bg-brand disabled:cursor-not-allowed cursor-pointer"
     >
       {{ loading() ? t('auth.login.submit_loading') : t('auth.login.submit') }}
     </button>
