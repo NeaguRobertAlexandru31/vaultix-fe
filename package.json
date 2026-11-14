@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "gen:env": "bash scripts/generate-env.sh",
+    "start": "npm run gen:env && ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
@@ -17,6 +18,8 @@
     "@angular/forms": "^21.2.0",
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
+    "@jsverse/transloco": "^8.4.0",
+    "aws-amplify": "^6.22.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

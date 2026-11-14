@@ -48,3 +48,4 @@ CLAUDE.md
 .env.prod
 proxy.conf.json
 swagger.yaml
+dist

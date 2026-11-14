@@ -1,0 +1,76 @@
+{
+  "app": {
+    "name": "Vaultix"
+  },
+  "auth": {
+    "tab": {
+      "login": "Sign in",
+      "register": "Sign up"
+    },
+    "stepper": {
+      "account": "Account",
+      "verify": "Verify",
+      "ready": "Ready"
+    },
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Home and mobility bills, in one single archive.",
+      "remember_me": "Remember me on this device",
+      "submit": "Continue",
+      "submit_loading": "Signing in..."
+    },
+    "register": {
+      "title": "Create an account",
+      "subtitle": "Start managing your household expenses.",
+      "submit": "Create account",
+      "submit_loading": "Creating account..."
+    },
+    "confirm_email": {
+      "title": "Verify email",
+      "subtitle": "We sent a code to",
+      "submit": "Verify",
+      "submit_loading": "Verifying...",
+      "resend_prompt": "Didn't receive the code?",
+      "resend": "Resend code",
+      "resend_loading": "Sending..."
+    },
+    "forgot_password": {
+      "title": "Forgot password",
+      "subtitle": "We'll send you a code to reset your password.",
+      "submit": "Send code",
+      "submit_loading": "Sending...",
+      "back_to_login": "← Back to sign in"
+    },
+    "reset_password": {
+      "title": "New password",
+      "subtitle": "Enter the code you received by email and choose a new password.",
+      "submit": "Reset password",
+      "submit_loading": "Saving...",
+      "back_to_login": "← Back to sign in"
+    },
+    "field": {
+      "email": "Email",
+      "email_placeholder": "you@example.com",
+      "password": "Password",
+      "password_placeholder": "••••••••",
+      "password_min_placeholder": "Min. 8 characters",
+      "password_forgot": "Forgot password?",
+      "confirm_password": "Confirm password",
+      "confirm_password_placeholder": "Repeat password",
+      "new_password": "New password",
+      "verify_code": "Verification code",
+      "verify_code_placeholder": "123456"
+    },
+    "error": {
+      "not_confirmed": "You need to confirm your email address first.",
+      "username_exists": "An account with this email already exists.",
+      "invalid_credentials": "Incorrect email or password.",
+      "code_mismatch": "The code you entered is incorrect.",
+      "code_expired": "The code has expired. Please request a new one.",
+      "limit_exceeded": "Too many attempts. Please try again later.",
+      "user_not_found": "No account found with this email.",
+      "password_mismatch": "Passwords do not match.",
+      "generic": "An error occurred. Please try again."
+    }
+  }
+}

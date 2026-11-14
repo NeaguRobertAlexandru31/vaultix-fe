@@ -1,0 +1,76 @@
+{
+  "app": {
+    "name": "Vaultix"
+  },
+  "auth": {
+    "tab": {
+      "login": "Accedi",
+      "register": "Registrati"
+    },
+    "stepper": {
+      "account": "Account",
+      "verify": "Verifica",
+      "ready": "Pronto"
+    },
+    "login": {
+      "title": "Bentornato",
+      "subtitle": "Le fatture di casa e mobilità, in un unico archivio.",
+      "remember_me": "Ricordami su questo dispositivo",
+      "submit": "Continua",
+      "submit_loading": "Accesso in corso..."
+    },
+    "register": {
+      "title": "Crea un account",
+      "subtitle": "Inizia a gestire le tue spese domestiche.",
+      "submit": "Crea account",
+      "submit_loading": "Registrazione..."
+    },
+    "confirm_email": {
+      "title": "Verifica email",
+      "subtitle": "Abbiamo inviato un codice a",
+      "submit": "Verifica",
+      "submit_loading": "Verifica in corso...",
+      "resend_prompt": "Non hai ricevuto il codice?",
+      "resend": "Reinvia codice",
+      "resend_loading": "Invio..."
+    },
+    "forgot_password": {
+      "title": "Password dimenticata",
+      "subtitle": "Ti invieremo un codice per reimpostare la password.",
+      "submit": "Invia codice",
+      "submit_loading": "Invio...",
+      "back_to_login": "← Torna al login"
+    },
+    "reset_password": {
+      "title": "Nuova password",
+      "subtitle": "Inserisci il codice ricevuto via email e scegli una nuova password.",
+      "submit": "Reimposta password",
+      "submit_loading": "Salvataggio...",
+      "back_to_login": "← Torna al login"
+    },
+    "field": {
+      "email": "Email",
+      "email_placeholder": "rob@esempio.it",
+      "password": "Password",
+      "password_placeholder": "••••••••",
+      "password_min_placeholder": "Min. 8 caratteri",
+      "password_forgot": "Password dimenticata?",
+      "confirm_password": "Conferma password",
+      "confirm_password_placeholder": "Ripeti la password",
+      "new_password": "Nuova password",
+      "verify_code": "Codice di verifica",
+      "verify_code_placeholder": "123456"
+    },
+    "error": {
+      "not_confirmed": "Devi prima confermare il tuo indirizzo email.",
+      "username_exists": "Esiste già un account con questa email.",
+      "invalid_credentials": "Email o password non corretti.",
+      "code_mismatch": "Il codice inserito non è corretto.",
+      "code_expired": "Il codice è scaduto. Richiedi un nuovo codice.",
+      "limit_exceeded": "Troppi tentativi. Riprova più tardi.",
+      "user_not_found": "Nessun account trovato con questa email.",
+      "password_mismatch": "Le password non coincidono.",
+      "generic": "Si è verificato un errore. Riprova."
+    }
+  }
+}
