@@ -2,7 +2,6 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideTransloco } from '@jsverse/transloco';
-
 import { routes } from './app.routes';
 import { authInterceptor } from '@core/interceptors/auth-interceptor';
 import { TranslocoHttpLoader } from '@core/services/transloco-loader';

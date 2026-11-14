@@ -1,59 +1,132 @@
-# VaultixFe
+# Vaultix — Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.5.
+Applicazione Angular 21 per il progetto Vaultix. Autenticazione via AWS Cognito (Amplify), internazionalizzazione con Transloco, stile con Tailwind CSS 4.
 
-## Development server
+---
 
-To start a local development server, run:
+## Stack
 
-```bash
-ng serve
-```
+| Libreria | Versione | Ruolo |
+|---|---|---|
+| Angular | 21 | Framework principale |
+| Tailwind CSS | 4 | Stile utility-first |
+| `@lucide/angular` | latest | Icone SVG |
+| `@jsverse/transloco` | 8 | i18n |
+| `aws-amplify` | 6 | Auth via AWS Cognito |
+| Vitest | 4 | Unit test |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Avvio
 
 ```bash
-ng generate --help
+npm install
+npm start        # dev server su http://localhost:4200
 ```
 
-## Building
-
-To build the project run:
+Il comando `npm start` esegue prima `scripts/generate-env.sh` per generare i file di environment dalle variabili d'ambiente, poi avvia `ng serve`.
 
 ```bash
-ng build
+npm run build    # build di produzione in dist/
+npm test         # unit test con Vitest
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## Struttura
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```
+src/
+├── app/
+│   ├── core/
+│   │   ├── guards/          # auth-guard, public-guard
+│   │   ├── interceptors/    # auth-interceptor (JWT)
+│   │   ├── models/          # interfacce TypeScript
+│   │   ├── services/        # auth, transloco-loader
+│   │   └── utils/
+│   │       ├── icons.ts     # registro centralizzato icone Lucide
+│   │       └── ...
+│   ├── shared/
+│   │   ├── components/
+│   │   │   ├── icon/        # <app-icon> — wrapper icone
+│   │   │   └── app-logo/    # <app-logo> — logo riusabile
+│   │   └── directives/
+│   ├── features/
+│   │   ├── auth/
+│   │   │   └── pages/       # login, register, confirm-email, forgot-password, reset-password
+│   │   └── home/
+│   ├── store/
+│   └── environments/        # generati da script
+├── public/
+│   └── i18n/                # it.json, en.json
+api/
+└── swagger.yaml             # spec OpenAPI — fonte di verità per gli endpoint
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## Colori — token semantici Tailwind
 
-```bash
-ng e2e
+I colori sono definiti nel blocco `@theme` di `src/styles.css`. **Non usare mai valori hex inline nei template.**
+
+| Token | Uso tipico |
+|---|---|
+| `brand` | Bottoni primari, focus border |
+| `brand-hover` | Hover bottoni primari |
+| `primary` | Testo principale |
+| `secondary` | Testo secondario, label |
+| `muted` | Testo disabilitato, elementi inattivi |
+| `surface` | Sfondo pagina |
+| `border` | Bordo card |
+| `border-input` | Bordo input |
+| `danger` | Errori |
+| `danger-subtle` | Sfondo banner errore |
+| `success` | Validazione ok |
+
+```html
+<!-- corretto -->
+<p class="text-primary">...</p>
+<button class="bg-brand hover:bg-brand-hover">...</button>
+
+<!-- non fare -->
+<p class="text-[#141821]">...</p>
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+## Icone
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Le icone usano `@lucide/angular` tramite un sistema centralizzato a tre livelli:
+
+**1. Registro** — `core/utils/icons.ts` esporta le icone con nome breve:
+```typescript
+export { LucideEye as Eye } from '@lucide/angular';
+```
+
+**2. Wrapper** — `Icon` in `shared/components/icon/icon.ts` le espone come proprietà statiche:
+```typescript
+static readonly Eye = Icons.Eye;
+```
+
+**3. Uso nei componenti** — importare solo `Icon`, mai `@lucide/angular` direttamente:
+```typescript
+readonly Icon = Icon;
+```
+```html
+<app-icon [icon]="Icon.Eye" [size]="20" [strokeWidth]="1.5" />
+<app-icon [icon]="Icon.Home" class="text-secondary" />
+```
+
+Per aggiungere una nuova icona: registrarla in `icons.ts`, aggiungerla come statica in `Icon`, usarla nel template.
+
+---
+
+## Proxy API
+
+Il dev server è configurato per proxare `/api` verso `http://localhost:3000` tramite `proxy.conf.json`.
+
+---
+
+## Environments
+
+I file `src/app/environments/environment*.ts` sono generati dallo script `scripts/generate-env.sh` e non vanno committati se contengono segreti.

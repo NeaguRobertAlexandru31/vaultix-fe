@@ -2,13 +2,14 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
-
 import { AuthService } from '@core/services/auth';
 import { getCognitoErrorKey } from '@core/utils/cognito-errors';
+import { Icon } from '@shared/components/icon/icon';
+import { AppLogo } from '@shared/components/app-logo/app-logo';
 
 @Component({
   selector: 'app-register',
-  imports: [FormsModule, RouterLink, TranslocoDirective],
+  imports: [FormsModule, RouterLink, TranslocoDirective, Icon, AppLogo],
   templateUrl: './register.html',
   styleUrl: './register.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,6 +44,8 @@ export class Register {
   );
 
   readonly showPwdRequirements = computed(() => this.password().length > 0);
+
+  readonly Icon = Icon;
 
   async onSubmit(): Promise<void> {
     this.emailTouched.set(true);

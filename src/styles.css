@@ -1,3 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  --color-brand:         #18202E;
+  --color-brand-hover:   #232d3f;
+  --color-primary:       #141821;
+  --color-secondary:     #535C6B;
+  --color-muted:         #9BA3AE;
+  --color-surface:       #F4F5F7;
+  --color-border:        #E1E4E9;
+  --color-border-input:  #C9CED6;
+  --color-danger:        #B42318;
+  --color-danger-subtle: #FCEAE8;
+  --color-success:       #2DA44E;
+}

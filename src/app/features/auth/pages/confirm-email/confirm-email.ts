@@ -1,14 +1,15 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 import { AuthService } from '@core/services/auth';
 import { getCognitoErrorKey } from '@core/utils/cognito-errors';
+import { AppLogo } from '@shared/components/app-logo/app-logo';
 
 @Component({
   selector: 'app-confirm-email',
-  imports: [FormsModule, TranslocoDirective],
+  imports: [FormsModule, TranslocoDirective, AppLogo],
   templateUrl: './confirm-email.html',
   styleUrl: './confirm-email.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -23,6 +24,8 @@ export class ConfirmEmail {
   readonly loading = signal(false);
   readonly resending = signal(false);
   readonly errorKey = signal('');
+
+  readonly codeValid = computed(() => this.code().length === 6);
 
   async onSubmit(): Promise<void> {
     this.loading.set(true);

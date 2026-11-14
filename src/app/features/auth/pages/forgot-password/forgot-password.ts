@@ -1,14 +1,15 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 import { AuthService } from '@core/services/auth';
 import { getCognitoErrorKey } from '@core/utils/cognito-errors';
+import { AppLogo } from '@shared/components/app-logo/app-logo';
 
 @Component({
   selector: 'app-forgot-password',
-  imports: [FormsModule, RouterLink, TranslocoDirective],
+  imports: [FormsModule, RouterLink, TranslocoDirective, AppLogo],
   templateUrl: './forgot-password.html',
   styleUrl: './forgot-password.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,10 +19,15 @@ export class ForgotPassword {
   private readonly router = inject(Router);
 
   readonly email = signal('');
+  readonly emailTouched = signal(false);
   readonly loading = signal(false);
   readonly errorKey = signal('');
 
+  readonly emailValid = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email()));
+
   async onSubmit(): Promise<void> {
+    this.emailTouched.set(true);
+    if (!this.emailValid()) return;
     this.loading.set(true);
     this.errorKey.set('');
     try {
