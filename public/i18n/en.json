@@ -70,7 +70,15 @@
       "limit_exceeded": "Too many attempts. Please try again later.",
       "user_not_found": "No account found with this email.",
       "password_mismatch": "Passwords do not match.",
-      "generic": "An error occurred. Please try again."
+      "generic": "An error occurred. Please try again.",
+      "email_invalid": "Please enter a valid email address."
+    },
+    "pwd_req": {
+      "min_length": "At least 8 characters",
+      "lowercase": "At least one lowercase letter",
+      "uppercase": "At least one uppercase letter",
+      "number": "At least one number",
+      "special": "At least one special character"
     }
   }
 }

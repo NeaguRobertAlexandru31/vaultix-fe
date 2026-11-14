@@ -52,9 +52,16 @@
         type="email"
         [ngModel]="email()"
         (ngModelChange)="email.set($event)"
+        (blur)="emailTouched.set(true)"
         [placeholder]="t('auth.field.email_placeholder')"
-        class="h-11 px-3 border border-[#C9CED6] rounded-lg bg-white text-[#141821] text-sm outline-none focus:border-[#18202E] transition-colors w-full"
+        [class]="'h-11 px-3 border rounded-lg bg-white text-[#141821] text-sm outline-none transition-colors w-full ' +
+          (emailTouched() && !emailValid() ? 'border-[#B42318] focus:border-[#B42318]' :
+           emailTouched() && emailValid() ? 'border-[#2DA44E] focus:border-[#2DA44E]' :
+           'border-[#C9CED6] focus:border-[#18202E]')"
       />
+      @if (emailTouched() && !emailValid()) {
+        <span class="text-[12px] text-[#B42318]">{{ t('auth.error.email_invalid') }}</span>
+      }
     </div>
 
     <!-- Password -->

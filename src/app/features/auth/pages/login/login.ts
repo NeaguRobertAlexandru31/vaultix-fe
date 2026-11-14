@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -23,6 +23,9 @@ export class Login {
   readonly rememberMe = signal(false);
   readonly loading = signal(false);
   readonly errorKey = signal('');
+  readonly emailTouched = signal(false);
+
+  readonly emailValid = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email()));
 
   async onSubmit(): Promise<void> {
     this.loading.set(true);

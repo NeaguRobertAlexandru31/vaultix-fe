@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -21,10 +21,32 @@ export class Register {
   readonly password = signal('');
   readonly confirmPassword = signal('');
   readonly showPassword = signal(false);
+  readonly showConfirmPassword = signal(false);
   readonly loading = signal(false);
   readonly errorKey = signal('');
+  readonly emailTouched = signal(false);
+
+  readonly emailValid = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email()));
+
+  readonly pwdHasMinLength = computed(() => this.password().length >= 8);
+  readonly pwdHasLower = computed(() => /[a-z]/.test(this.password()));
+  readonly pwdHasUpper = computed(() => /[A-Z]/.test(this.password()));
+  readonly pwdHasNumber = computed(() => /[0-9]/.test(this.password()));
+  readonly pwdHasSpecial = computed(() => /[^a-zA-Z0-9]/.test(this.password()));
+  readonly pwdValid = computed(
+    () =>
+      this.pwdHasMinLength() &&
+      this.pwdHasLower() &&
+      this.pwdHasUpper() &&
+      this.pwdHasNumber() &&
+      this.pwdHasSpecial(),
+  );
+
+  readonly showPwdRequirements = computed(() => this.password().length > 0);
 
   async onSubmit(): Promise<void> {
+    this.emailTouched.set(true);
+    if (!this.emailValid() || !this.pwdValid()) return;
     if (this.password() !== this.confirmPassword()) {
       this.errorKey.set('auth.error.password_mismatch');
       return;
