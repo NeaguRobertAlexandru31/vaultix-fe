@@ -14,6 +14,7 @@ import {
 import { firstValueFrom } from 'rxjs';
 
 import { AuthUser } from '@core/models/auth-user.model';
+import { setRememberMe } from '@core/utils/amplify.config';
 import { environment } from '@env/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -35,7 +36,8 @@ export class AuthService {
     await resendSignUpCode({ username: email });
   }
 
-  async signIn(email: string, password: string): Promise<void> {
+  async signIn(email: string, password: string, rememberMe = false): Promise<void> {
+    setRememberMe(rememberMe);
     try {
       await signOut();
     } catch {

@@ -34,7 +34,7 @@ export class Login {
     this.loading.set(true);
     this.errorKey.set('');
     try {
-      await this.auth.signIn(this.email(), this.password());
+      await this.auth.signIn(this.email(), this.password(), this.rememberMe());
       await this.router.navigate(['/home']);
     } catch (err: unknown) {
       console.error('[Login] signIn error:', err);
