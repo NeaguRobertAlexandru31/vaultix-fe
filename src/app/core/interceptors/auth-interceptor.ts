@@ -11,6 +11,8 @@ const forceLogout = (auth: AuthService, router: Router, err: unknown) => {
 };
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  if (!req.url.startsWith('/api')) return next(req);
+
   const auth = inject(AuthService);
   const router = inject(Router);
 
