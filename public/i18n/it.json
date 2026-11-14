@@ -32,7 +32,8 @@
       "submit_loading": "Verifica in corso...",
       "resend_prompt": "Non hai ricevuto il codice?",
       "resend": "Reinvia codice",
-      "resend_loading": "Invio..."
+      "resend_loading": "Invio...",
+      "back_to_register": "← Torna alla registrazione"
     },
     "forgot_password": {
       "title": "Password dimenticata",

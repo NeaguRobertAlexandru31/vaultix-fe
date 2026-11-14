@@ -12,7 +12,7 @@
       <button
         type="button"
         routerLink="/login"
-        class="flex-1 h-9 rounded-md text-[13px] font-medium text-secondary hover:text-primary transition-all"
+        class="flex-1 h-9 rounded-md text-[13px] font-medium text-secondary hover:text-primary hover:bg-white/60 transition-all"
       >
         {{ t('auth.tab.login') }}
       </button>
@@ -134,14 +134,15 @@
     </div>
 
     <!-- Submit -->
-    <button
-      type="button"
-      (click)="onSubmit()"
-      [disabled]="!emailValid() || !pwdValid() || !confirmPassword() || loading()"
-      class="h-11 w-full bg-brand text-white text-sm font-semibold rounded-lg flex items-center justify-center hover:bg-brand-hover transition-colors disabled:opacity-50 disabled:hover:bg-brand disabled:cursor-not-allowed cursor-pointer"
+    <app-button
+      variant="primary"
+      [disabled]="!emailValid() || !pwdValid() || !confirmPassword()"
+      [loading]="loading()"
+      [fullWidth]="true"
+      (clicked)="onSubmit()"
     >
       {{ loading() ? t('auth.register.submit_loading') : t('auth.register.submit') }}
-    </button>
+    </app-button>
 
   </div>
 </div>

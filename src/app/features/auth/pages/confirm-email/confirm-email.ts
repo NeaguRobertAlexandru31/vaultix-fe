@@ -1,15 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 import { AuthService } from '@core/services/auth';
 import { getCognitoErrorKey } from '@core/utils/cognito-errors';
 import { AppLogo } from '@shared/components/app-logo/app-logo';
+import { Button } from '@shared/components/button/button';
 
 @Component({
   selector: 'app-confirm-email',
-  imports: [FormsModule, TranslocoDirective, AppLogo],
+  imports: [FormsModule, TranslocoDirective, AppLogo, RouterLink, Button],
   templateUrl: './confirm-email.html',
   styleUrl: './confirm-email.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

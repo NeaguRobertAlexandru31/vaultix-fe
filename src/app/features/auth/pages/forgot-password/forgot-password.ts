@@ -6,10 +6,11 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { AuthService } from '@core/services/auth';
 import { getCognitoErrorKey } from '@core/utils/cognito-errors';
 import { AppLogo } from '@shared/components/app-logo/app-logo';
+import { Button } from '@shared/components/button/button';
 
 @Component({
   selector: 'app-forgot-password',
-  imports: [FormsModule, RouterLink, TranslocoDirective, AppLogo],
+  imports: [FormsModule, RouterLink, TranslocoDirective, AppLogo, Button],
   templateUrl: './forgot-password.html',
   styleUrl: './forgot-password.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

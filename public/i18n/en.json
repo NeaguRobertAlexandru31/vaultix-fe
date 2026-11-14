@@ -32,7 +32,8 @@
       "submit_loading": "Verifying...",
       "resend_prompt": "Didn't receive the code?",
       "resend": "Resend code",
-      "resend_loading": "Sending..."
+      "resend_loading": "Sending...",
+      "back_to_register": "← Back to sign up"
     },
     "forgot_password": {
       "title": "Forgot password",

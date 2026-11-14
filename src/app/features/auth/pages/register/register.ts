@@ -6,10 +6,11 @@ import { AuthService } from '@core/services/auth';
 import { getCognitoErrorKey } from '@core/utils/cognito-errors';
 import { Icon } from '@shared/components/icon/icon';
 import { AppLogo } from '@shared/components/app-logo/app-logo';
+import { Button } from '@shared/components/button/button';
 
 @Component({
   selector: 'app-register',
-  imports: [FormsModule, RouterLink, TranslocoDirective, Icon, AppLogo],
+  imports: [FormsModule, RouterLink, TranslocoDirective, Icon, AppLogo, Button],
   templateUrl: './register.html',
   styleUrl: './register.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

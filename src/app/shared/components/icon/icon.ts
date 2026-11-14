@@ -12,6 +12,7 @@ import * as Icons from '@core/utils/icons';
 })
 export class Icon {
   static readonly Eye = Icons.Eye;
+  static readonly EyeOff = Icons.EyeOff;
   static readonly Circle = Icons.Circle;
   static readonly CircleCheck = Icons.CircleCheck;
 

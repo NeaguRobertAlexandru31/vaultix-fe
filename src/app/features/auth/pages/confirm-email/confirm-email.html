@@ -7,6 +7,8 @@
   <!-- Card -->
   <div class="bg-white border border-border rounded-[14px] p-8 w-full max-w-[420px] flex flex-col gap-5">
 
+    <a routerLink="/register" class="text-[13px] text-primary no-underline hover:underline">{{ t('auth.confirm_email.back_to_register') }}</a>
+
     <div class="flex flex-col gap-1.5">
       <h1 class="text-[22px] font-semibold tracking-[-0.22px] text-primary m-0">{{ t('auth.confirm_email.title') }}</h1>
       <p class="text-secondary text-sm m-0">{{ t('auth.confirm_email.subtitle') }} <span class="text-primary font-medium">{{ email() }}</span></p>
@@ -30,14 +32,15 @@
       />
     </div>
 
-    <button
-      type="button"
-      (click)="onSubmit()"
-      [disabled]="!codeValid() || loading()"
-      class="h-11 w-full bg-brand text-white text-sm font-semibold rounded-lg flex items-center justify-center hover:bg-brand-hover transition-colors disabled:opacity-50 disabled:hover:bg-brand disabled:cursor-not-allowed cursor-pointer"
+    <app-button
+      variant="primary"
+      [disabled]="!codeValid()"
+      [loading]="loading()"
+      [fullWidth]="true"
+      (clicked)="onSubmit()"
     >
       {{ loading() ? t('auth.confirm_email.submit_loading') : t('auth.confirm_email.submit') }}
-    </button>
+    </app-button>
 
     <p class="text-[13px] text-secondary m-0">
       {{ t('auth.confirm_email.resend_prompt') }}
