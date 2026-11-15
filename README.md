@@ -13,7 +13,7 @@ Applicazione Angular 21 per il progetto Vaultix. Autenticazione via AWS Cognito 
 | `@lucide/angular` | latest | Icone SVG |
 | `@jsverse/transloco` | 8 | i18n |
 | `aws-amplify` | 6 | Auth via AWS Cognito |
-| Vitest | 4 | Unit test |
+| Vitest | 4 | Unit test (runner: `ng test`) |
 
 ---
 
@@ -21,15 +21,27 @@ Applicazione Angular 21 per il progetto Vaultix. Autenticazione via AWS Cognito 
 
 ```bash
 npm install
-npm start        # dev server su http://localhost:4200
+cp .env.example .env   # compilare con i valori Cognito
+npm start              # gen:env + ng serve su http://localhost:4200
 ```
 
-Il comando `npm start` esegue prima `scripts/generate-env.sh` per generare i file di environment dalle variabili d'ambiente, poi avvia `ng serve`.
+Il comando `npm start` esegue prima `scripts/generate-env.sh` per generare i file di environment dal `.env`, poi avvia `ng serve`.
 
 ```bash
 npm run build    # build di produzione in dist/
 npm test         # unit test con Vitest
 ```
+
+### Variabili d'ambiente richieste (`.env`)
+
+| Variabile | Descrizione |
+|---|---|
+| `COGNITO_USER_POOL_ID` | ID del Cognito User Pool |
+| `COGNITO_CLIENT_ID` | Client ID dell'app Cognito |
+| `COGNITO_REGION` | Regione AWS (es. `eu-north-1`) |
+| `COGNITO_DOMAIN` | Dominio hosted UI Cognito (può essere vuoto) |
+| `API_BASE_URL` | URL backend in produzione (vuoto in locale — usa il proxy) |
+| `APP_URL` | URL del frontend (es. `http://localhost:4200`) |
 
 ---
 
@@ -48,7 +60,9 @@ src/
 │   │       └── ...
 │   ├── shared/
 │   │   ├── components/
-│   │   │   ├── icon/        # <app-icon> — wrapper icone
+│   │   │   ├── button/      # <app-button> — bottone riusabile (mai <button> nativo)
+│   │   │   ├── input/       # <app-input> — input testo/email/password
+│   │   │   ├── icon/        # <app-icon> — wrapper icone Lucide
 │   │   │   └── app-logo/    # <app-logo> — logo riusabile
 │   │   └── directives/
 │   ├── features/
@@ -129,4 +143,4 @@ Il dev server è configurato per proxare `/api` verso `http://localhost:3000` tr
 
 ## Environments
 
-I file `src/app/environments/environment*.ts` sono generati dallo script `scripts/generate-env.sh` e non vanno committati se contengono segreti.
+I file `src/app/environments/environment*.ts` sono generati da `scripts/generate-env.sh` leggendo il `.env`. Non vanno scritti a mano né committati — vanno in `.gitignore`.
