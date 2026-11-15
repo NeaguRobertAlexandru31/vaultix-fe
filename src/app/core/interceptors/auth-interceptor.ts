@@ -16,7 +16,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
   const router = inject(Router);
 
-  return from(auth.getAccessToken()).pipe(
+  return from(auth.getIdToken()).pipe(
     catchError(err => forceLogout(auth, router, err)),
     switchMap(token => {
       if (!token) return forceLogout(auth, router, new Error('No token'));
@@ -29,7 +29,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         catchError(err => {
           if (err.status !== 401) return throwError(() => err);
 
-          return from(auth.refreshAccessToken()).pipe(
+          return from(auth.refreshIdToken()).pipe(
             catchError(refreshErr => forceLogout(auth, router, refreshErr)),
             switchMap(newToken => {
               if (!newToken) return forceLogout(auth, router, err);

@@ -13,6 +13,7 @@ Applicazione Angular 21 per il progetto Vaultix. Autenticazione via AWS Cognito 
 | `@lucide/angular` | latest | Icone SVG |
 | `@jsverse/transloco` | 8 | i18n |
 | `aws-amplify` | 6 | Auth via AWS Cognito |
+| `orval` | 8 | Generazione client API da swagger.yaml |
 | Vitest | 4 | Unit test (runner: `ng test`) |
 
 ---
@@ -29,6 +30,7 @@ Il comando `npm start` esegue prima `scripts/generate-env.sh` per generare i fil
 
 ```bash
 npm run build    # build di produzione in dist/
+npm run gen:api  # sync swagger.yaml dal BE + rigenera core/api/
 npm test         # unit test con Vitest
 ```
 
@@ -74,7 +76,7 @@ src/
 ├── public/
 │   └── i18n/                # it.json, en.json
 api/
-└── swagger.yaml             # spec OpenAPI — fonte di verità per gli endpoint
+└── swagger.yaml             # spec OpenAPI — sincronizzata dal BE con gen:api
 ```
 
 ---
@@ -132,6 +134,55 @@ readonly Icon = Icon;
 ```
 
 Per aggiungere una nuova icona: registrarla in `icons.ts`, aggiungerla come statica in `Icon`, usarla nel template.
+
+---
+
+## Generazione client API — Orval
+
+Il progetto usa **Orval** per generare automaticamente servizi Angular e tipi TypeScript a partire dallo `swagger.yaml` del backend.
+
+### Quando usarlo
+
+Ogni volta che il BE aggiunge o modifica un endpoint:
+
+```bash
+npm run gen:api
+```
+
+Questo comando:
+1. Copia `../vaultix-be/api/swagger.yaml` → `./api/swagger.yaml`
+2. Rigenera `src/app/core/api/` tramite Orval
+
+### Struttura generata
+
+```
+src/app/core/api/
+├── auth/auth.service.ts       # metodi tipizzati per ogni endpoint /auth/*
+├── <tag>/<tag>.service.ts     # un file per ogni tag Swagger del BE
+├── vaultixAPI.schemas.ts      # tutti i tipi (DTO, Entity) — fonte di verità
+└── index.ts
+```
+
+> Non modificare i file in `core/api/` — vengono sovrascritti ad ogni `gen:api`.
+
+### Come usarli
+
+I servizi generati si iniettano nei servizi applicativi (`core/services/`), non nei componenti direttamente:
+
+```typescript
+// core/services/mio-servizio.ts
+import { MioApiService } from '@core/api/mio-tag/mio-tag.service';
+import type { MioDto } from '@core/api/vaultixAPI.schemas';
+
+@Injectable({ providedIn: 'root' })
+export class MioServizio {
+  private readonly api = inject(MioApiService);
+
+  getData(): Observable<MioDto> {
+    return this.api.mioControllerGet();
+  }
+}
+```
 
 ---
 

@@ -1,5 +1,4 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import {
   confirmResetPassword,
   confirmSignUp,
@@ -13,13 +12,13 @@ import {
 } from 'aws-amplify/auth';
 import { firstValueFrom } from 'rxjs';
 
+import { AuthService as AuthApiService } from '@core/api/auth/auth.service';
 import { AuthUser } from '@core/models/auth-user.model';
 import { setRememberMe } from '@core/utils/amplify.config';
-import { environment } from '@env/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly http = inject(HttpClient);
+  private readonly authApi = inject(AuthApiService);
 
   readonly currentUser = signal<AuthUser | null>(null);
   readonly isAuthenticated = computed(() => this.currentUser() !== null);
@@ -79,6 +78,24 @@ export class AuthService {
     }
   }
 
+  async getIdToken(): Promise<string | null> {
+    try {
+      const session = await fetchAuthSession();
+      return session.tokens?.idToken?.toString() ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  async refreshIdToken(): Promise<string | null> {
+    try {
+      const session = await fetchAuthSession({ forceRefresh: true });
+      return session.tokens?.idToken?.toString() ?? null;
+    } catch {
+      return null;
+    }
+  }
+
   async loadCurrentUser(): Promise<void> {
     try {
       const user = await getCurrentUser();
@@ -97,17 +114,7 @@ export class AuthService {
 
   private async syncWithBackend(): Promise<void> {
     try {
-      const session = await fetchAuthSession({ forceRefresh: false });
-      const idToken = session.tokens?.idToken;
-      if (!idToken) return;
-      const idTokenString = idToken.toString();
-      await firstValueFrom(
-        this.http.post(
-          `${environment.apiBaseUrl}/api/auth/sync`,
-          {},
-          { headers: { Authorization: `Bearer ${idTokenString}` } }
-        )
-      );
+      await firstValueFrom(this.authApi.authControllerSync());
     } catch {
       // non bloccante — il login ha già avuto successo con Cognito
     }
