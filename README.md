@@ -2,6 +2,14 @@
 
 Applicazione Angular 21 per il progetto Vaultix. Autenticazione via AWS Cognito (Amplify), internazionalizzazione con Transloco, stile con Tailwind CSS 4.
 
+## Prototipo UI/UX
+
+Il prototipo di riferimento per l'implementazione dell'interfaccia è disponibile su Claude Docs:
+
+**https://claude.ai/artifact/Jnce8R34iwMedYUfoSrht2?sk=O0nzbZQfSfsGWbe0aF4p8w#page-dcb81aee8d83**
+
+Prima di implementare qualsiasi schermata o componente, consultare il prototipo per allineare la UI al design definito.
+
 ---
 
 ## Stack
