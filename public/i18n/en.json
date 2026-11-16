@@ -12,8 +12,32 @@
   "settings": {
     "tabs": {
       "profile": "Profile",
-      "configuration": "Configuration",
-      "profile_coming_soon": "Profile section coming soon."
+      "configuration": "Configuration"
+    },
+    "toast": {
+      "generic_error": "An error occurred. Please try again."
+    },
+    "profile": {
+      "title": "Account information",
+      "subtitle": "Your personal details and notification preferences.",
+      "section_identity": "Identity",
+      "section_contact": "Contact",
+      "section_notifications": "Notifications",
+      "field_email": "Email",
+      "field_username": "Username",
+      "field_phone": "Phone number",
+      "field_phone_placeholder": "+1 234 567 8900",
+      "field_phone_hint": "International format (e.g. +12345678900). Used for Telegram notifications.",
+      "field_notifications": "Telegram notifications",
+      "field_notifications_desc": "Receive updates on new accounts, filters and attachments found.",
+      "telegram_not_linked": "Telegram not linked yet",
+      "telegram_linked": "Telegram linked",
+      "save": "Save changes",
+      "save_loading": "Saving…",
+      "saved": "Profile updated",
+      "save_error": "Error saving profile. Please try again.",
+      "error_phone_format": "Enter a number in international format (e.g. +12345678900)",
+      "sign_out": "Sign out"
     },
     "mail_boxes": {
       "title": "Email accounts",
@@ -58,6 +82,18 @@
           "title": "Attachment pattern (regex)",
           "description": "Regular expression to filter only the attachments you care about. Example: (invoice|bill).*\\.pdf$ selects only PDFs whose name contains \"invoice\" or \"bill\". Leave empty to include all PDFs."
         }
+      },
+      "toast": {
+        "added": "Account {{email}} added",
+        "add_error": "Error adding account. Please try again.",
+        "removed": "Account removed",
+        "remove_error": "Error removing account. Please try again.",
+        "synced": "Sync complete — {{count}} new emails",
+        "sync_error": "Error during sync. Please try again.",
+        "filter_added": "Filter \"{{label}}\" added",
+        "filter_add_error": "Error adding filter. Please try again.",
+        "filter_removed": "Filter removed",
+        "filter_remove_error": "Error removing filter. Please try again."
       },
       "filters": {
         "title": "Sender filters",

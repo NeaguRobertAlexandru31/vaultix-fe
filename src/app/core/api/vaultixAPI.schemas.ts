@@ -12,8 +12,23 @@ export interface UserEntity {
   email: string;
   username: string;
   emailVerified: boolean;
+  /**
+     * Phone number in E.164 format (decrypted)
+     * @nullable
+     */
+  phoneNumber?: string | null;
+  /** Whether Telegram is linked */
+  telegramLinked: boolean;
+  /** Whether Telegram notifications are enabled */
+  notificationsEnabled: boolean;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface UpdateProfileDto {
+  /** Phone number in E.164 format */
+  phoneNumber?: string;
+  notificationsEnabled?: boolean;
 }
 
 export interface CreateMailBoxDto {

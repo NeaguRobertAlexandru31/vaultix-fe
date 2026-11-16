@@ -32,6 +32,12 @@ export class Icon {
   static readonly Filter = Icons.Filter;
   static readonly X = Icons.X;
   static readonly Info = Icons.Info;
+  static readonly User = Icons.User;
+  static readonly Phone = Icons.Phone;
+  static readonly Bell = Icons.Bell;
+  static readonly BellOff = Icons.BellOff;
+  static readonly Send = Icons.Send;
+  static readonly XCircle = Icons.XCircle;
 
   readonly icon = input.required<Type<LucideIconBase>>();
   readonly size = input<number>(20);

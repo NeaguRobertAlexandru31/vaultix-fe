@@ -1,10 +1,11 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { APP_INITIALIZER, ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideTransloco } from '@jsverse/transloco';
 import { routes } from './app.routes';
 import { authInterceptor } from '@core/interceptors/auth-interceptor';
 import { TranslocoHttpLoader } from '@core/services/transloco-loader';
+import { AuthService } from '@core/services/auth';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -20,5 +21,11 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
+    {
+      provide: APP_INITIALIZER,
+      useFactory: (auth: AuthService) => () => auth.loadCurrentUser(),
+      deps: [AuthService],
+      multi: true,
+    },
   ],
 };

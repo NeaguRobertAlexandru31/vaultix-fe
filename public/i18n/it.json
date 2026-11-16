@@ -12,8 +12,32 @@
   "settings": {
     "tabs": {
       "profile": "Profilo",
-      "configuration": "Configurazioni",
-      "profile_coming_soon": "Sezione profilo in arrivo."
+      "configuration": "Configurazioni"
+    },
+    "toast": {
+      "generic_error": "Si è verificato un errore. Riprova."
+    },
+    "profile": {
+      "title": "Informazioni account",
+      "subtitle": "I tuoi dati personali e le preferenze di notifica.",
+      "section_identity": "Identità",
+      "section_contact": "Contatti",
+      "section_notifications": "Notifiche",
+      "field_email": "Email",
+      "field_username": "Username",
+      "field_phone": "Numero di telefono",
+      "field_phone_placeholder": "+39 340 1234567",
+      "field_phone_hint": "Formato internazionale (es. +393401234567). Usato per le notifiche Telegram.",
+      "field_notifications": "Notifiche Telegram",
+      "field_notifications_desc": "Ricevi aggiornamenti su nuove caselle, filtri e allegati trovati.",
+      "telegram_not_linked": "Telegram non ancora collegato",
+      "telegram_linked": "Telegram collegato",
+      "save": "Salva modifiche",
+      "save_loading": "Salvataggio…",
+      "saved": "Profilo aggiornato",
+      "save_error": "Errore nel salvataggio del profilo. Riprova.",
+      "error_phone_format": "Inserisci un numero in formato internazionale (es. +393401234567)",
+      "sign_out": "Esci dall'account"
     },
     "mail_boxes": {
       "title": "Caselle email",
@@ -58,6 +82,18 @@
           "title": "Pattern allegati (regex)",
           "description": "Espressione regolare per filtrare solo gli allegati che ti interessano. Esempio: (fattura|bolletta).*\\.pdf$ seleziona solo i PDF il cui nome contiene \"fattura\" o \"bolletta\". Lascia vuoto per prendere tutti i PDF."
         }
+      },
+      "toast": {
+        "added": "Casella {{email}} aggiunta",
+        "add_error": "Errore nell'aggiunta della casella. Riprova.",
+        "removed": "Casella rimossa",
+        "remove_error": "Errore nella rimozione della casella. Riprova.",
+        "synced": "Sincronizzazione completata — {{count}} nuove email",
+        "sync_error": "Errore durante la sincronizzazione. Riprova.",
+        "filter_added": "Filtro \"{{label}}\" aggiunto",
+        "filter_add_error": "Errore nell'aggiunta del filtro. Riprova.",
+        "filter_removed": "Filtro rimosso",
+        "filter_remove_error": "Errore nella rimozione del filtro. Riprova."
       },
       "filters": {
         "title": "Filtri mittente",

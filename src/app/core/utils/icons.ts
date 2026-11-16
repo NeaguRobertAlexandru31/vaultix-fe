@@ -20,4 +20,10 @@ export {
   LucideFilter as Filter,
   LucideX as X,
   LucideInfo as Info,
+  LucideUser as User,
+  LucidePhone as Phone,
+  LucideBell as Bell,
+  LucideBellOff as BellOff,
+  LucideSend as Send,
+  LucideXCircle as XCircle,
 } from '@lucide/angular';

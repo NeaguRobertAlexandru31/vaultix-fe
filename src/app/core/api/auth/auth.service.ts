@@ -23,6 +23,7 @@ import type {
 } from 'rxjs';
 
 import type {
+  UpdateProfileDto,
   UserEntity
 } from '../vaultixAPI.schemas';
 
@@ -148,7 +149,44 @@ export class AuthService {
       }
     );
   }
+/**
+ * @summary Update user profile (phone number, notification preferences)
+ */
+ authControllerUpdateProfile<TData = UserEntity>(updateProfileDto: UpdateProfileDto, options?: HttpClientBodyOptions): Observable<TData>;
+ authControllerUpdateProfile<TData = UserEntity>(updateProfileDto: UpdateProfileDto, options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
+ authControllerUpdateProfile<TData = UserEntity>(updateProfileDto: UpdateProfileDto, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
+  authControllerUpdateProfile<TData = UserEntity>(
+    updateProfileDto: UpdateProfileDto, options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    if (options?.observe === 'events') {
+      return this.http.patch<TData>(
+      `/api/auth/profile`,
+      updateProfileDto,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      }
+    );
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.patch<TData>(
+      `/api/auth/profile`,
+      updateProfileDto,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      }
+    );
+    }
+
+    return this.http.patch<TData>(
+      `/api/auth/profile`,
+      updateProfileDto,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'body',
+      }
+    );
+  }
 };
 
 export type AuthControllerSyncClientResult = NonNullable<UserEntity>
 export type AuthControllerMeClientResult = NonNullable<UserEntity>
+export type AuthControllerUpdateProfileClientResult = NonNullable<UserEntity>

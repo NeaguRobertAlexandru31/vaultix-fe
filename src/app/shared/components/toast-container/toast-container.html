@@ -1,0 +1,30 @@
+<div class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 w-80">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div
+      class="flex items-start gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm"
+      [class]="toast.type === 'success'
+        ? 'bg-white border-success/30 text-primary'
+        : toast.type === 'error'
+          ? 'bg-white border-danger/30 text-primary'
+          : 'bg-white border-border text-primary'"
+    >
+      <div class="shrink-0 mt-0.5">
+        @if (toast.type === 'success') {
+          <app-icon [icon]="Icon.CheckCircle2" [size]="16" class="text-success" />
+        } @else if (toast.type === 'error') {
+          <app-icon [icon]="Icon.XCircle" [size]="16" class="text-danger" />
+        } @else {
+          <app-icon [icon]="Icon.Info" [size]="16" class="text-secondary" />
+        }
+      </div>
+      <span class="flex-1 leading-snug">{{ toast.message }}</span>
+      <button
+        type="button"
+        class="shrink-0 mt-0.5 text-muted hover:text-primary transition-colors"
+        (click)="toastService.dismiss(toast.id)"
+      >
+        <app-icon [icon]="Icon.X" [size]="14" />
+      </button>
+    </div>
+  }
+</div>

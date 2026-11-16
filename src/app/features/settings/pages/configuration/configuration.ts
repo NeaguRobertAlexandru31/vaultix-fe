@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 
 import { MailBoxService } from '@core/services/mail-box';
+import { ToastService } from '@core/services/toast';
 import { Icon } from '@shared/components/icon/icon';
 import { Button } from '@shared/components/button/button';
 import { AppInput } from '@shared/components/input/input';
@@ -25,6 +26,8 @@ interface MailBoxFormErrors {
 })
 export class Configuration implements OnInit {
   private readonly mailBoxService = inject(MailBoxService);
+  private readonly toast = inject(ToastService);
+  private readonly transloco = inject(TranslocoService);
 
   readonly mailBoxes = this.mailBoxService.mailBoxes;
   readonly loading = this.mailBoxService.loading;
@@ -110,6 +113,9 @@ export class Configuration implements OnInit {
     try {
       await this.mailBoxService.addMailBox(this.form());
       this.closeModal();
+      this.toast.success(this.transloco.translate('settings.mail_boxes.toast.added', { email: this.form().email }));
+    } catch {
+      this.toast.error(this.transloco.translate('settings.mail_boxes.toast.add_error'));
     } finally {
       this.saving.set(false);
     }
@@ -119,14 +125,22 @@ export class Configuration implements OnInit {
     this.removingId.set(id);
     try {
       await this.mailBoxService.removeMailBox(id);
+      this.toast.success(this.transloco.translate('settings.mail_boxes.toast.removed'));
+    } catch {
+      this.toast.error(this.transloco.translate('settings.mail_boxes.toast.remove_error'));
     } finally {
       this.removingId.set(null);
     }
   }
 
   async onSync(id: string): Promise<void> {
-    const result = await this.mailBoxService.syncMailBox(id);
-    this.lastSyncResult.set({ id, newEmails: result.emailsNew });
+    try {
+      const result = await this.mailBoxService.syncMailBox(id);
+      this.lastSyncResult.set({ id, newEmails: result.emailsNew });
+      this.toast.success(this.transloco.translate('settings.mail_boxes.toast.synced', { count: result.emailsNew }));
+    } catch {
+      this.toast.error(this.transloco.translate('settings.mail_boxes.toast.sync_error'));
+    }
   }
 
   isSyncing(id: string): boolean {
@@ -165,12 +179,22 @@ export class Configuration implements OnInit {
       senderAddress: dto.senderAddress,
       ...(dto.attachmentPattern ? { attachmentPattern: dto.attachmentPattern } : {}),
     };
-    await this.mailBoxService.addFilter(mailBoxId, payload);
-    this.closeFilterForm(mailBoxId);
+    try {
+      await this.mailBoxService.addFilter(mailBoxId, payload);
+      this.closeFilterForm(mailBoxId);
+      this.toast.success(this.transloco.translate('settings.mail_boxes.toast.filter_added', { label: dto.label }));
+    } catch {
+      this.toast.error(this.transloco.translate('settings.mail_boxes.toast.filter_add_error'));
+    }
   }
 
   async onRemoveFilter(mailBoxId: string, filterId: string): Promise<void> {
-    await this.mailBoxService.removeFilter(mailBoxId, filterId);
+    try {
+      await this.mailBoxService.removeFilter(mailBoxId, filterId);
+      this.toast.success(this.transloco.translate('settings.mail_boxes.toast.filter_removed'));
+    } catch {
+      this.toast.error(this.transloco.translate('settings.mail_boxes.toast.filter_remove_error'));
+    }
   }
 
   isSavingFilter(mailBoxId: string): boolean {

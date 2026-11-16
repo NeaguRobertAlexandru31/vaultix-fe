@@ -13,6 +13,7 @@ import {
 import { firstValueFrom } from 'rxjs';
 
 import { AuthService as AuthApiService } from '@core/api/auth/auth.service';
+import type { UpdateProfileDto, UserEntity } from '@core/api/vaultixAPI.schemas';
 import { AuthUser } from '@core/models/auth-user.model';
 import { setRememberMe } from '@core/utils/amplify.config';
 
@@ -22,6 +23,8 @@ export class AuthService {
 
   readonly currentUser = signal<AuthUser | null>(null);
   readonly isAuthenticated = computed(() => this.currentUser() !== null);
+  readonly profile = signal<UserEntity | null>(null);
+  readonly savingProfile = signal(false);
 
   async signUp(email: string, password: string): Promise<void> {
     await signUp({ username: email, password, options: { userAttributes: { email } } });
@@ -109,6 +112,21 @@ export class AuthService {
       });
     } catch {
       this.currentUser.set(null);
+    }
+  }
+
+  async loadProfile(): Promise<void> {
+    const user = await firstValueFrom(this.authApi.authControllerMe());
+    if (user) this.profile.set(user);
+  }
+
+  async updateProfile(dto: UpdateProfileDto): Promise<void> {
+    this.savingProfile.set(true);
+    try {
+      const updated = await firstValueFrom(this.authApi.authControllerUpdateProfile(dto));
+      this.profile.set(updated);
+    } finally {
+      this.savingProfile.set(false);
     }
   }
 
