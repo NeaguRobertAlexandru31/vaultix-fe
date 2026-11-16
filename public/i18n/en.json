@@ -2,6 +2,82 @@
   "app": {
     "name": "Vaultix"
   },
+  "nav": {
+    "dashboard": "Dashboard",
+    "settings": "Settings"
+  },
+  "shell": {
+    "sign_out": "Sign out"
+  },
+  "settings": {
+    "tabs": {
+      "profile": "Profile",
+      "configuration": "Configuration",
+      "profile_coming_soon": "Profile section coming soon."
+    },
+    "mail_boxes": {
+      "title": "Email accounts",
+      "subtitle": "Connect IMAP accounts to import your bills.",
+      "add": "Add account",
+      "form": {
+        "title": "New IMAP account",
+        "subtitle": "Enter the credentials of the email account to connect.",
+        "email": "Email address",
+        "email_placeholder": "you@example.com",
+        "host": "IMAP host",
+        "host_placeholder": "imap.gmail.com",
+        "port": "Port",
+        "password": "App password",
+        "password_placeholder": "xxxx xxxx xxxx xxxx",
+        "cancel": "Cancel",
+        "save": "Save"
+      },
+      "empty": {
+        "title": "No accounts connected",
+        "subtitle": "Add an IMAP account to start importing bills."
+      },
+      "loading": "Loading…",
+      "sync": "Sync",
+      "last_sync": "Last sync:",
+      "emails_found": "new emails found",
+      "status": {
+        "active": "Active",
+        "error": "Error",
+        "pending": "Pending"
+      },
+      "tooltips": {
+        "imap_host": {
+          "title": "IMAP Host",
+          "description": "The address of your incoming mail server. For Gmail use imap.gmail.com, for Outlook use imap-mail.outlook.com. Find it in your email client settings under \"Account\" or \"Incoming Server\"."
+        },
+        "sender_address": {
+          "title": "Sender address",
+          "description": "The exact email address from which you receive bills. Open a bill in your inbox and look at the \"From:\" field. Example: bills@pulsee.com"
+        },
+        "attachment_pattern": {
+          "title": "Attachment pattern (regex)",
+          "description": "Regular expression to filter only the attachments you care about. Example: (invoice|bill).*\\.pdf$ selects only PDFs whose name contains \"invoice\" or \"bill\". Leave empty to include all PDFs."
+        }
+      },
+      "filters": {
+        "title": "Sender filters",
+        "subtitle": "Add the addresses from which you expect PDF bills.",
+        "add": "Add filter",
+        "empty": "No filters configured",
+        "form": {
+          "title": "New filter",
+          "label": "Name (e.g. Pulsee)",
+          "label_placeholder": "Pulsee",
+          "address": "Sender address",
+          "address_placeholder": "bills@pulsee.com",
+          "pattern": "Attachment pattern (optional)",
+          "pattern_placeholder": "(invoice|bill).*\\.pdf$",
+          "cancel": "Cancel",
+          "save": "Add"
+        }
+      }
+    }
+  },
   "auth": {
     "tab": {
       "login": "Sign in",

@@ -2,6 +2,82 @@
   "app": {
     "name": "Vaultix"
   },
+  "nav": {
+    "dashboard": "Dashboard",
+    "settings": "Impostazioni"
+  },
+  "shell": {
+    "sign_out": "Esci"
+  },
+  "settings": {
+    "tabs": {
+      "profile": "Profilo",
+      "configuration": "Configurazioni",
+      "profile_coming_soon": "Sezione profilo in arrivo."
+    },
+    "mail_boxes": {
+      "title": "Caselle email",
+      "subtitle": "Collega le caselle IMAP da cui importare le fatture.",
+      "add": "Aggiungi casella",
+      "form": {
+        "title": "Nuova casella IMAP",
+        "subtitle": "Inserisci le credenziali della casella email da collegare.",
+        "email": "Indirizzo email",
+        "email_placeholder": "rob@esempio.it",
+        "host": "Host IMAP",
+        "host_placeholder": "imap.gmail.com",
+        "port": "Porta",
+        "password": "App password",
+        "password_placeholder": "xxxx xxxx xxxx xxxx",
+        "cancel": "Annulla",
+        "save": "Salva"
+      },
+      "empty": {
+        "title": "Nessuna casella collegata",
+        "subtitle": "Aggiungi una casella IMAP per iniziare l'importazione."
+      },
+      "loading": "Caricamento…",
+      "sync": "Sincronizza",
+      "last_sync": "Ultima sync:",
+      "emails_found": "nuove email trovate",
+      "status": {
+        "active": "Attiva",
+        "error": "Errore",
+        "pending": "In attesa"
+      },
+      "tooltips": {
+        "imap_host": {
+          "title": "Host IMAP",
+          "description": "È l'indirizzo del server email in entrata. Per Gmail usa imap.gmail.com, per Outlook imap-mail.outlook.com. Lo trovi nelle impostazioni del tuo client email, nella sezione \"Account\" o \"Server in arrivo\"."
+        },
+        "sender_address": {
+          "title": "Indirizzo mittente",
+          "description": "L'indirizzo email esatto da cui ricevi le fatture. Lo trovi aprendo una fattura nella tua casella e guardando il campo \"Da:\". Esempio: bollette@pulsee.it"
+        },
+        "attachment_pattern": {
+          "title": "Pattern allegati (regex)",
+          "description": "Espressione regolare per filtrare solo gli allegati che ti interessano. Esempio: (fattura|bolletta).*\\.pdf$ seleziona solo i PDF il cui nome contiene \"fattura\" o \"bolletta\". Lascia vuoto per prendere tutti i PDF."
+        }
+      },
+      "filters": {
+        "title": "Filtri mittente",
+        "subtitle": "Aggiungi gli indirizzi da cui ti aspetti fatture PDF.",
+        "add": "Aggiungi filtro",
+        "empty": "Nessun filtro configurato",
+        "form": {
+          "title": "Nuovo filtro",
+          "label": "Nome (es. Pulsee)",
+          "label_placeholder": "Pulsee",
+          "address": "Indirizzo mittente",
+          "address_placeholder": "bollette@pulsee.it",
+          "pattern": "Pattern allegati (opzionale)",
+          "pattern_placeholder": "(fattura|bolletta).*\\.pdf$",
+          "cancel": "Annulla",
+          "save": "Aggiungi"
+        }
+      }
+    }
+  },
   "auth": {
     "tab": {
       "login": "Accedi",

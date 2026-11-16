@@ -16,3 +16,74 @@ export interface UserEntity {
   updatedAt: string;
 }
 
+export interface CreateMailBoxDto {
+  email: string;
+  imapHost: string;
+  imapPort?: number;
+  imapTls?: boolean;
+  password: string;
+}
+
+export interface MailBoxFilterEntity {
+  id: string;
+  mailBoxId: string;
+  label: string;
+  senderAddress: string;
+  /** @nullable */
+  attachmentPattern?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type MailBoxEntityStatus = typeof MailBoxEntityStatus[keyof typeof MailBoxEntityStatus];
+
+
+export const MailBoxEntityStatus = {
+  PENDING: 'PENDING',
+  ACTIVE: 'ACTIVE',
+  ERROR: 'ERROR',
+} as const;
+
+export interface MailBoxEntity {
+  id: string;
+  email: string;
+  imapHost: string;
+  imapPort: number;
+  imapTls: boolean;
+  status: MailBoxEntityStatus;
+  /** @nullable */
+  lastSyncAt?: string | null;
+  /** @nullable */
+  lastSyncError?: string | null;
+  filters: MailBoxFilterEntity[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateMailBoxFilterDto {
+  label: string;
+  senderAddress: string;
+  /** @nullable */
+  attachmentPattern?: string | null;
+}
+
+export type SyncStatusEntityStatus = typeof SyncStatusEntityStatus[keyof typeof SyncStatusEntityStatus];
+
+
+export const SyncStatusEntityStatus = {
+  PENDING: 'PENDING',
+  ACTIVE: 'ACTIVE',
+  ERROR: 'ERROR',
+} as const;
+
+export interface SyncStatusEntity {
+  mailBoxId: string;
+  status: SyncStatusEntityStatus;
+  /** @nullable */
+  lastSyncAt?: string | null;
+  /** @nullable */
+  lastSyncError?: string | null;
+  emailsFound: number;
+  emailsNew: number;
+}
+

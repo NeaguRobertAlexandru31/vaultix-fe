@@ -15,6 +15,23 @@ export class Icon {
   static readonly EyeOff = Icons.EyeOff;
   static readonly Circle = Icons.Circle;
   static readonly CircleCheck = Icons.CircleCheck;
+  static readonly LayoutDashboard = Icons.LayoutDashboard;
+  static readonly Settings = Icons.Settings;
+  static readonly LogOut = Icons.LogOut;
+  static readonly Mail = Icons.Mail;
+  static readonly Plus = Icons.Plus;
+  static readonly Trash2 = Icons.Trash2;
+  static readonly RefreshCw = Icons.RefreshCw;
+  static readonly CheckCircle2 = Icons.CheckCircle2;
+  static readonly AlertCircle = Icons.AlertCircle;
+  static readonly Clock = Icons.Clock;
+  static readonly ChevronRight = Icons.ChevronRight;
+  static readonly ChevronUp = Icons.ChevronUp;
+  static readonly ChevronDown = Icons.ChevronDown;
+  static readonly Server = Icons.Server;
+  static readonly Filter = Icons.Filter;
+  static readonly X = Icons.X;
+  static readonly Info = Icons.Info;
 
   readonly icon = input.required<Type<LucideIconBase>>();
   readonly size = input<number>(20);

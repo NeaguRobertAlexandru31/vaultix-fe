@@ -1,0 +1,258 @@
+<ng-container *transloco="let t">
+<div>
+
+  <!-- Header sezione -->
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h2 class="text-base font-semibold text-primary">{{ t('settings.mail_boxes.title') }}</h2>
+      <p class="text-sm text-secondary mt-0.5">{{ t('settings.mail_boxes.subtitle') }}</p>
+    </div>
+    <app-button variant="primary" size="sm" (clicked)="openModal()">
+      <span class="flex items-center gap-1.5">
+        <app-icon [icon]="Icon.Plus" [size]="14" />
+        {{ t('settings.mail_boxes.add') }}
+      </span>
+    </app-button>
+  </div>
+
+  <!-- Lista caselle -->
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-muted text-sm gap-2">
+      <app-icon [icon]="Icon.RefreshCw" [size]="16" class="animate-spin" />
+      {{ t('settings.mail_boxes.loading') }}
+    </div>
+  } @else if (mailBoxes().length === 0) {
+    <div class="bg-white border border-border rounded-xl p-8 text-center">
+      <div class="w-10 h-10 rounded-full bg-surface flex items-center justify-center mx-auto mb-3">
+        <app-icon [icon]="Icon.Mail" [size]="20" class="text-muted" />
+      </div>
+      <p class="text-sm font-medium text-primary">{{ t('settings.mail_boxes.empty.title') }}</p>
+      <p class="text-xs text-secondary mt-1">{{ t('settings.mail_boxes.empty.subtitle') }}</p>
+    </div>
+  } @else {
+    <div class="flex flex-col gap-3">
+      @for (mb of mailBoxes(); track mb.id) {
+        <div class="bg-white border border-border rounded-xl px-5 py-4">
+
+          <!-- Riga principale mailbox -->
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center shrink-0">
+                <app-icon [icon]="Icon.Mail" [size]="16" class="text-secondary" />
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-medium text-primary truncate">{{ mb.email }}</p>
+                <p class="text-xs text-muted mt-0.5">{{ mb.imapHost }}:{{ mb.imapPort }}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              @if (mb.status === 'ACTIVE') {
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-success bg-green-50">
+                  <app-icon [icon]="Icon.CheckCircle2" [size]="12" />
+                  {{ t('settings.mail_boxes.status.active') }}
+                </span>
+              } @else if (mb.status === 'ERROR') {
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-danger bg-danger-subtle">
+                  <app-icon [icon]="Icon.AlertCircle" [size]="12" />
+                  {{ t('settings.mail_boxes.status.error') }}
+                </span>
+              } @else {
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-muted bg-surface">
+                  <app-icon [icon]="Icon.Clock" [size]="12" />
+                  {{ t('settings.mail_boxes.status.pending') }}
+                </span>
+              }
+              <app-button variant="secondary" size="sm" [loading]="isSyncing(mb.id)" (clicked)="onSync(mb.id)">
+                <span class="flex items-center gap-1">
+                  <app-icon [icon]="Icon.RefreshCw" [size]="12" />
+                  {{ t('settings.mail_boxes.sync') }}
+                </span>
+              </app-button>
+              <app-button variant="ghost" size="sm" [loading]="removingId() === mb.id" (clicked)="onRemove(mb.id)">
+                <app-icon [icon]="Icon.Trash2" [size]="14" class="text-danger" />
+              </app-button>
+            </div>
+          </div>
+
+          <!-- Metadati sync -->
+          <div class="mt-3 pt-3 border-t border-border flex items-center gap-4 text-xs text-muted">
+            <span class="flex items-center gap-1">
+              <app-icon [icon]="Icon.Clock" [size]="12" />
+              {{ t('settings.mail_boxes.last_sync') }} {{ formatDate(mb.lastSyncAt) }}
+            </span>
+            @if (mb.lastSyncError) {
+              <span class="text-danger truncate max-w-xs">{{ mb.lastSyncError }}</span>
+            }
+            @if (lastSyncResult()?.id === mb.id) {
+              <span class="text-success font-medium">
+                {{ lastSyncResult()!.newEmails }} {{ t('settings.mail_boxes.emails_found') }}
+              </span>
+            }
+          </div>
+
+          <!-- Sezione filtri -->
+          <div class="mt-3 pt-3 border-t border-border">
+            <app-button variant="ghost" size="sm" (clicked)="toggleFilters(mb.id)">
+              <span class="flex items-center gap-1.5 text-xs text-secondary">
+                <app-icon [icon]="Icon.Filter" [size]="12" />
+                {{ t('settings.mail_boxes.filters.title') }}
+                <span class="text-muted">({{ mb.filters.length }})</span>
+                @if (isFiltersExpanded(mb.id)) {
+                  <app-icon [icon]="Icon.ChevronUp" [size]="12" />
+                } @else {
+                  <app-icon [icon]="Icon.ChevronDown" [size]="12" />
+                }
+              </span>
+            </app-button>
+
+            @if (isFiltersExpanded(mb.id)) {
+              <div class="mt-3 flex flex-col gap-2">
+
+                @if (mb.filters.length === 0 && !isFilterFormVisible(mb.id)) {
+                  <p class="text-xs text-muted py-1">{{ t('settings.mail_boxes.filters.empty') }}</p>
+                }
+                @for (filter of mb.filters; track filter.id) {
+                  <div class="flex items-center justify-between gap-3 px-3 py-2 bg-surface rounded-lg">
+                    <div class="min-w-0">
+                      <span class="text-xs font-medium text-primary">{{ filter.label }}</span>
+                      <span class="text-xs text-muted ml-2">{{ filter.senderAddress }}</span>
+                      @if (filter.attachmentPattern) {
+                        <span class="text-xs text-muted ml-2 font-mono">{{ filter.attachmentPattern }}</span>
+                      }
+                    </div>
+                    <app-button variant="ghost" size="sm" [loading]="isRemovingFilter(filter.id)" (clicked)="onRemoveFilter(mb.id, filter.id)">
+                      <app-icon [icon]="Icon.X" [size]="12" class="text-muted" />
+                    </app-button>
+                  </div>
+                }
+
+                @if (isFilterFormVisible(mb.id)) {
+                  <div class="border border-border rounded-lg p-3 mt-1">
+                    <p class="text-xs font-semibold text-primary mb-3">{{ t('settings.mail_boxes.filters.form.title') }}</p>
+                    <div class="grid grid-cols-2 gap-3">
+                      <app-input
+                        [label]="t('settings.mail_boxes.filters.form.label')"
+                        [placeholder]="t('settings.mail_boxes.filters.form.label_placeholder')"
+                        [value]="filterForm().label"
+                        (valueChange)="onFilterFieldChange('label', $event)"
+                      />
+                      <div class="flex flex-col gap-1.5">
+                        <div class="flex items-center gap-1">
+                          <span class="text-[13px] font-medium text-primary">{{ t('settings.mail_boxes.filters.form.address') }}</span>
+                          <app-info-tooltip
+                            [title]="t('settings.mail_boxes.tooltips.sender_address.title')"
+                            [description]="t('settings.mail_boxes.tooltips.sender_address.description')"
+                          />
+                        </div>
+                        <app-input
+                          type="email"
+                          [placeholder]="t('settings.mail_boxes.filters.form.address_placeholder')"
+                          [value]="filterForm().senderAddress"
+                          (valueChange)="onFilterFieldChange('senderAddress', $event)"
+                        />
+                      </div>
+                      <div class="col-span-2 flex flex-col gap-1.5">
+                        <div class="flex items-center gap-1">
+                          <span class="text-[13px] font-medium text-primary">{{ t('settings.mail_boxes.filters.form.pattern') }}</span>
+                          <app-info-tooltip
+                            [title]="t('settings.mail_boxes.tooltips.attachment_pattern.title')"
+                            [description]="t('settings.mail_boxes.tooltips.attachment_pattern.description')"
+                          />
+                        </div>
+                        <app-input
+                          [placeholder]="t('settings.mail_boxes.filters.form.pattern_placeholder')"
+                          [value]="filterForm().attachmentPattern ?? ''"
+                          (valueChange)="onFilterFieldChange('attachmentPattern', $event)"
+                        />
+                      </div>
+                    </div>
+                    <div class="flex gap-2 mt-3 justify-end">
+                      <app-button variant="secondary" size="sm" (clicked)="closeFilterForm(mb.id)">
+                        {{ t('settings.mail_boxes.filters.form.cancel') }}
+                      </app-button>
+                      <app-button variant="primary" size="sm" [loading]="isSavingFilter(mb.id)" (clicked)="onAddFilter(mb.id)">
+                        {{ t('settings.mail_boxes.filters.form.save') }}
+                      </app-button>
+                    </div>
+                  </div>
+                } @else {
+                  <app-button variant="secondary" size="sm" (clicked)="openFilterForm(mb.id)">
+                    <span class="flex items-center gap-1">
+                      <app-icon [icon]="Icon.Plus" [size]="12" />
+                      {{ t('settings.mail_boxes.filters.add') }}
+                    </span>
+                  </app-button>
+                }
+
+              </div>
+            }
+          </div>
+
+        </div>
+      }
+    </div>
+  }
+
+</div>
+
+<!-- Modal nuova casella -->
+@if (showModal()) {
+  <app-modal
+    [title]="t('settings.mail_boxes.form.title')"
+    [subtitle]="t('settings.mail_boxes.form.subtitle')"
+    [confirmLabel]="t('settings.mail_boxes.form.save')"
+    [cancelLabel]="t('settings.mail_boxes.form.cancel')"
+    [confirmLoading]="saving()"
+    (closed)="closeModal()"
+    (confirmed)="onAddMailBox()"
+  >
+    <div class="grid grid-cols-2 gap-4">
+      <app-input
+        type="email"
+        [label]="t('settings.mail_boxes.form.email')"
+        [placeholder]="t('settings.mail_boxes.form.email_placeholder')"
+        [value]="form().email"
+        [state]="fieldState('email')"
+        [errorMessage]="fieldError('email')"
+        (valueChange)="onFieldChange('email', $event)"
+      />
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center gap-1">
+          <span class="text-[13px] font-medium text-primary">{{ t('settings.mail_boxes.form.host') }}</span>
+          <app-info-tooltip
+            [title]="t('settings.mail_boxes.tooltips.imap_host.title')"
+            [description]="t('settings.mail_boxes.tooltips.imap_host.description')"
+          />
+        </div>
+        <app-input
+          [placeholder]="t('settings.mail_boxes.form.host_placeholder')"
+          [value]="form().imapHost"
+          [state]="fieldState('imapHost')"
+          [errorMessage]="fieldError('imapHost')"
+          (valueChange)="onFieldChange('imapHost', $event)"
+        />
+      </div>
+      <app-input
+        type="number"
+        [label]="t('settings.mail_boxes.form.port')"
+        placeholder="993"
+        [value]="form().imapPort?.toString() ?? '993'"
+        [state]="fieldState('imapPort')"
+        [errorMessage]="fieldError('imapPort')"
+        (valueChange)="onFieldChange('imapPort', $event)"
+      />
+      <app-input
+        type="password"
+        [label]="t('settings.mail_boxes.form.password')"
+        [placeholder]="t('settings.mail_boxes.form.password_placeholder')"
+        [value]="form().password"
+        [state]="fieldState('password')"
+        [errorMessage]="fieldError('password')"
+        (valueChange)="onFieldChange('password', $event)"
+      />
+    </div>
+  </app-modal>
+}
+
+</ng-container>

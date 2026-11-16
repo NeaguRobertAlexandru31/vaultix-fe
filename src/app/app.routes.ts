@@ -1,9 +1,10 @@
 import { Routes } from '@angular/router';
+
 import { authGuard } from '@core/guards/auth-guard';
 import { publicGuard } from '@core/guards/public-guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
   {
     path: 'login',
     canActivate: [publicGuard],
@@ -30,8 +31,18 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/pages/reset-password/reset-password').then(m => m.ResetPassword),
   },
   {
-    path: 'home',
+    path: '',
     canActivate: [authGuard],
-    loadComponent: () => import('./features/home/home').then(m => m.Home),
+    loadComponent: () => import('./features/shell/shell').then(m => m.Shell),
+    children: [
+      {
+        path: 'home',
+        loadComponent: () => import('./features/home/home').then(m => m.Home),
+      },
+      {
+        path: 'settings',
+        loadComponent: () => import('./features/settings/settings').then(m => m.Settings),
+      },
+    ],
   },
 ];
