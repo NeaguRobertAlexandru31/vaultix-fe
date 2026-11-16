@@ -25,7 +25,11 @@ export class Shell {
 
   readonly navItems = [
     { labelKey: 'nav.dashboard', path: '/home', icon: Icon.LayoutDashboard },
-    { labelKey: 'nav.settings', path: '/settings', icon: Icon.Settings },
+  ];
+
+  readonly allRoutes = [
+    ...this.navItems,
+    { labelKey: 'nav.settings', path: '/settings' },
   ];
 
   private readonly routerEvent = toSignal(this.router.events, { initialValue: null });

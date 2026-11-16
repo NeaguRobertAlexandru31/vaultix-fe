@@ -2,4 +2,11 @@
 <div class="bg-white border border-border rounded-xl p-8 text-center">
   <p class="text-sm text-secondary">{{ t('settings.tabs.profile_coming_soon') }}</p>
 </div>
+
+<div class="mt-6">
+  <app-button variant="danger" [loading]="signingOut()" (clicked)="onSignOut()">
+    <app-icon [icon]="Icon.LogOut" [size]="16" [strokeWidth]="1.5" />
+    {{ t('shell.sign_out') }}
+  </app-button>
+</div>
 </ng-container>
