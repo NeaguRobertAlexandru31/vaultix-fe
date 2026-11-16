@@ -31,6 +31,14 @@ export interface UpdateProfileDto {
   notificationsEnabled?: boolean;
 }
 
+export interface TelegramLinkTokenEntity {
+  /** 32-char hex token */
+  token: string;
+  deepLink: string;
+  /** Token expiry (10 min) */
+  expiresAt: string;
+}
+
 export interface CreateMailBoxDto {
   email: string;
   imapHost: string;

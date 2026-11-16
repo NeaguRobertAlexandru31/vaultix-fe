@@ -13,7 +13,7 @@ import {
 import { firstValueFrom } from 'rxjs';
 
 import { AuthService as AuthApiService } from '@core/api/auth/auth.service';
-import type { UpdateProfileDto, UserEntity } from '@core/api/vaultixAPI.schemas';
+import type { TelegramLinkTokenEntity, UpdateProfileDto, UserEntity } from '@core/api/vaultixAPI.schemas';
 import { AuthUser } from '@core/models/auth-user.model';
 import { setRememberMe } from '@core/utils/amplify.config';
 
@@ -113,6 +113,15 @@ export class AuthService {
     } catch {
       this.currentUser.set(null);
     }
+  }
+
+  async generateTelegramLinkToken(): Promise<TelegramLinkTokenEntity> {
+    return firstValueFrom(this.authApi.authControllerGenerateTelegramLinkToken());
+  }
+
+  async unlinkTelegram(): Promise<void> {
+    const updated = await firstValueFrom(this.authApi.authControllerUnlinkTelegram());
+    this.profile.set(updated);
   }
 
   async loadProfile(): Promise<void> {

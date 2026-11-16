@@ -26,4 +26,5 @@ export {
   LucideBellOff as BellOff,
   LucideSend as Send,
   LucideXCircle as XCircle,
+  LucideUnlink2 as Unlink2,
 } from '@lucide/angular';

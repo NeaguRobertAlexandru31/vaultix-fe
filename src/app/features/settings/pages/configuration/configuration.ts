@@ -8,6 +8,7 @@ import { Button } from '@shared/components/button/button';
 import { AppInput } from '@shared/components/input/input';
 import { InfoTooltip } from '@shared/components/info-tooltip/info-tooltip';
 import { Modal } from '@shared/components/modal/modal';
+import { MailBoxCard } from '@shared/components/mail-box-card/mail-box-card';
 import type { CreateMailBoxDto, CreateMailBoxFilterDto } from '@core/api/vaultixAPI.schemas';
 
 interface MailBoxFormErrors {
@@ -19,7 +20,7 @@ interface MailBoxFormErrors {
 
 @Component({
   selector: 'app-configuration',
-  imports: [TranslocoDirective, Button, AppInput, Icon, InfoTooltip, Modal],
+  imports: [TranslocoDirective, Button, AppInput, Icon, InfoTooltip, Modal, MailBoxCard],
   templateUrl: './configuration.html',
   styleUrl: './configuration.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,16 +32,13 @@ export class Configuration implements OnInit {
 
   readonly mailBoxes = this.mailBoxService.mailBoxes;
   readonly loading = this.mailBoxService.loading;
+  readonly syncResults = this.mailBoxService.syncResults;
   readonly Icon = Icon;
 
   readonly showModal = signal(false);
   readonly saving = signal(false);
   readonly removingId = signal<string | null>(null);
-  readonly lastSyncResult = signal<{ id: string; newEmails: number } | null>(null);
   readonly touched = signal<Partial<Record<keyof CreateMailBoxDto, boolean>>>({});
-
-  readonly expandedFilters = signal<Record<string, boolean>>({});
-  readonly showFilterForm = signal<Record<string, boolean>>({});
 
   readonly form = signal<CreateMailBoxDto>({
     email: '',
@@ -48,12 +46,6 @@ export class Configuration implements OnInit {
     imapPort: 993,
     imapTls: true,
     password: '',
-  });
-
-  readonly filterForm = signal<CreateMailBoxFilterDto>({
-    label: '',
-    senderAddress: '',
-    attachmentPattern: '',
   });
 
   readonly formErrors = computed<MailBoxFormErrors>(() => {
@@ -136,7 +128,6 @@ export class Configuration implements OnInit {
   async onSync(id: string): Promise<void> {
     try {
       const result = await this.mailBoxService.syncMailBox(id);
-      this.lastSyncResult.set({ id, newEmails: result.emailsNew });
       this.toast.success(this.transloco.translate('settings.mail_boxes.toast.synced', { count: result.emailsNew }));
     } catch {
       this.toast.error(this.transloco.translate('settings.mail_boxes.toast.sync_error'));
@@ -147,41 +138,9 @@ export class Configuration implements OnInit {
     return this.mailBoxService.isSyncing(id);
   }
 
-  toggleFilters(mailBoxId: string): void {
-    this.expandedFilters.update(s => ({ ...s, [mailBoxId]: !s[mailBoxId] }));
-  }
-
-  isFiltersExpanded(mailBoxId: string): boolean {
-    return this.expandedFilters()[mailBoxId] ?? false;
-  }
-
-  openFilterForm(mailBoxId: string): void {
-    this.filterForm.set({ label: '', senderAddress: '', attachmentPattern: '' });
-    this.showFilterForm.update(s => ({ ...s, [mailBoxId]: true }));
-  }
-
-  closeFilterForm(mailBoxId: string): void {
-    this.showFilterForm.update(s => ({ ...s, [mailBoxId]: false }));
-  }
-
-  isFilterFormVisible(mailBoxId: string): boolean {
-    return this.showFilterForm()[mailBoxId] ?? false;
-  }
-
-  onFilterFieldChange(field: keyof CreateMailBoxFilterDto, value: string): void {
-    this.filterForm.update(f => ({ ...f, [field]: value }));
-  }
-
-  async onAddFilter(mailBoxId: string): Promise<void> {
-    const dto = this.filterForm();
-    const payload: CreateMailBoxFilterDto = {
-      label: dto.label,
-      senderAddress: dto.senderAddress,
-      ...(dto.attachmentPattern ? { attachmentPattern: dto.attachmentPattern } : {}),
-    };
+  async onAddFilter(mailBoxId: string, dto: CreateMailBoxFilterDto): Promise<void> {
     try {
-      await this.mailBoxService.addFilter(mailBoxId, payload);
-      this.closeFilterForm(mailBoxId);
+      await this.mailBoxService.addFilter(mailBoxId, dto);
       this.toast.success(this.transloco.translate('settings.mail_boxes.toast.filter_added', { label: dto.label }));
     } catch {
       this.toast.error(this.transloco.translate('settings.mail_boxes.toast.filter_add_error'));
@@ -199,17 +158,5 @@ export class Configuration implements OnInit {
 
   isSavingFilter(mailBoxId: string): boolean {
     return this.mailBoxService.isSavingFilter(mailBoxId);
-  }
-
-  isRemovingFilter(filterId: string): boolean {
-    return this.mailBoxService.isRemovingFilter(filterId);
-  }
-
-  formatDate(date: unknown): string {
-    if (!date) return '—';
-    return new Date(date as string).toLocaleString('it-IT', {
-      day: '2-digit', month: '2-digit', year: 'numeric',
-      hour: '2-digit', minute: '2-digit',
-    });
   }
 }

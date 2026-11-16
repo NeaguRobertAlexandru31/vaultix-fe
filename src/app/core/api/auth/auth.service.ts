@@ -23,6 +23,7 @@ import type {
 } from 'rxjs';
 
 import type {
+  TelegramLinkTokenEntity,
   UpdateProfileDto,
   UserEntity
 } from '../vaultixAPI.schemas';
@@ -185,8 +186,79 @@ export class AuthService {
       }
     );
   }
+/**
+ * @summary Unlink Telegram from the current user
+ */
+ authControllerUnlinkTelegram<TData = UserEntity>( options?: HttpClientBodyOptions): Observable<TData>;
+ authControllerUnlinkTelegram<TData = UserEntity>( options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
+ authControllerUnlinkTelegram<TData = UserEntity>( options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
+  authControllerUnlinkTelegram<TData = UserEntity>(
+     options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    if (options?.observe === 'events') {
+      return this.http.delete<TData>(
+      `/api/auth/telegram/unlink`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      }
+    );
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.delete<TData>(
+      `/api/auth/telegram/unlink`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      }
+    );
+    }
+
+    return this.http.delete<TData>(
+      `/api/auth/telegram/unlink`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'body',
+      }
+    );
+  }
+/**
+ * @summary Generate a Telegram linking QR token (valid 10 min)
+ */
+ authControllerGenerateTelegramLinkToken<TData = TelegramLinkTokenEntity>( options?: HttpClientBodyOptions): Observable<TData>;
+ authControllerGenerateTelegramLinkToken<TData = TelegramLinkTokenEntity>( options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
+ authControllerGenerateTelegramLinkToken<TData = TelegramLinkTokenEntity>( options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
+  authControllerGenerateTelegramLinkToken<TData = TelegramLinkTokenEntity>(
+     options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    if (options?.observe === 'events') {
+      return this.http.post<TData>(
+      `/api/auth/telegram/link-token`,
+      undefined,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      }
+    );
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.post<TData>(
+      `/api/auth/telegram/link-token`,
+      undefined,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      }
+    );
+    }
+
+    return this.http.post<TData>(
+      `/api/auth/telegram/link-token`,
+      undefined,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'body',
+      }
+    );
+  }
 };
 
 export type AuthControllerSyncClientResult = NonNullable<UserEntity>
 export type AuthControllerMeClientResult = NonNullable<UserEntity>
 export type AuthControllerUpdateProfileClientResult = NonNullable<UserEntity>
+export type AuthControllerUnlinkTelegramClientResult = NonNullable<UserEntity>
+export type AuthControllerGenerateTelegramLinkTokenClientResult = NonNullable<TelegramLinkTokenEntity>

@@ -23,6 +23,7 @@ export class MailBoxService {
   readonly syncing = signal<Record<string, boolean>>({});
   readonly savingFilter = signal<Record<string, boolean>>({});
   readonly removingFilter = signal<Record<string, boolean>>({});
+  readonly syncResults = signal<Record<string, number>>({});
 
   readonly hasMailBoxes = computed(() => this.mailBoxes().length > 0);
 
@@ -50,6 +51,7 @@ export class MailBoxService {
     this.syncing.update(s => ({ ...s, [id]: true }));
     try {
       const result = await firstValueFrom(this.syncApi.syncControllerSync(id));
+      this.syncResults.update(s => ({ ...s, [id]: result.emailsNew ?? 0 }));
       await this.loadMailBoxes();
       return result;
     } finally {
