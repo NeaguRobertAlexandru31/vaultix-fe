@@ -8,14 +8,15 @@ import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
 import { AppInput } from '@shared/components/input/input';
 import { Modal } from '@shared/components/modal/modal';
-import { Tooltip } from '@shared/components/tooltip/tooltip';
+import { DropdownMenu } from '@shared/components/dropdown-menu/dropdown-menu';
+import type { DropdownMenuItem } from '@shared/components/dropdown-menu/dropdown-menu';
 
 const PHONE_E164 = /^\+[1-9]\d{6,14}$/;
 const QR_API = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=';
 
 @Component({
   selector: 'app-profile',
-  imports: [TranslocoDirective, Button, Icon, AppInput, Modal, Tooltip],
+  imports: [TranslocoDirective, Button, Icon, AppInput, Modal, DropdownMenu],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -56,6 +57,15 @@ export class Profile implements OnInit, OnDestroy {
   readonly phoneState = computed<'default' | 'error'>(() =>
     this.phoneError() ? 'error' : 'default',
   );
+
+  readonly telegramMenuItems = computed<DropdownMenuItem[]>(() => [
+    {
+      label: this.transloco.translate('settings.profile.telegram_unlink'),
+      icon: Icon.Trash2,
+      variant: 'danger',
+      action: () => this.onUnlinkTelegram(),
+    },
+  ]);
 
   readonly isDirty = computed(() => {
     const p = this.profile();

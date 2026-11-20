@@ -63,6 +63,7 @@ export type MailBoxEntityStatus = typeof MailBoxEntityStatus[keyof typeof MailBo
 
 export const MailBoxEntityStatus = {
   PENDING: 'PENDING',
+  SYNCING: 'SYNCING',
   ACTIVE: 'ACTIVE',
   ERROR: 'ERROR',
 } as const;
@@ -95,6 +96,7 @@ export type SyncStatusEntityStatus = typeof SyncStatusEntityStatus[keyof typeof 
 
 export const SyncStatusEntityStatus = {
   PENDING: 'PENDING',
+  SYNCING: 'SYNCING',
   ACTIVE: 'ACTIVE',
   ERROR: 'ERROR',
 } as const;
@@ -108,5 +110,31 @@ export interface SyncStatusEntity {
   lastSyncError?: string | null;
   emailsFound: number;
   emailsNew: number;
+}
+
+export interface InvoiceEntity {
+  id: string;
+  /** S3 object key */
+  s3Key: string;
+  filename: string;
+  mimeType: string;
+  sizeBytes: number;
+  /** Email subject */
+  subject: string;
+  /** Raw from header of the source email */
+  rawFrom: string;
+  /** Email address of the mailbox the invoice came from */
+  mailBoxEmail: string;
+  /** ID of the mailbox */
+  mailBoxId: string;
+  sentAt: string;
+  createdAt: string;
+}
+
+export interface InvoiceUrlEntity {
+  /** Presigned URL valid for 1 hour */
+  url: string;
+  /** Expiration timestamp (ISO) */
+  expiresAt?: string;
 }
 

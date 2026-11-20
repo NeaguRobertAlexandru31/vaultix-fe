@@ -60,20 +60,12 @@
 
       <!-- Stato Telegram -->
       @if (profile()?.telegramLinked) {
-        <div class="flex items-stretch gap-2">
+        <div class="flex items-center gap-2">
           <div class="flex-1 flex items-center gap-2 p-3 rounded-lg bg-success/10 border border-success/30">
             <app-icon [icon]="Icon.Send" [size]="15" class="text-success" />
             <span class="text-sm font-medium text-success">{{ t('settings.profile.telegram_linked') }}</span>
           </div>
-          <app-tooltip [text]="t('settings.profile.telegram_unlink')">
-            <button
-              type="button"
-              (click)="onUnlinkTelegram()"
-              class="flex items-center justify-center px-3 rounded-lg border border-border bg-white hover:bg-surface transition-colors text-muted hover:text-danger"
-            >
-              <app-icon [icon]="Icon.Trash2" [size]="16" />
-            </button>
-          </app-tooltip>
+          <app-dropdown-menu [items]="telegramMenuItems()" />
         </div>
       } @else {
         <div class="flex items-center justify-between p-3 rounded-lg bg-surface border border-border">

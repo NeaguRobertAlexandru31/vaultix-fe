@@ -1,204 +1,54 @@
 <ng-container *transloco="let t">
-<div class="w-full bg-white border border-border rounded-xl overflow-hidden">
+<div class="w-full bg-white border border-border rounded-xl">
 
-  <!-- Accordion header — sempre visibile -->
-  <button
-    type="button"
-    class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-surface transition-colors"
-    (click)="toggle()"
-  >
-    <div class="flex items-center gap-3 min-w-0">
-      <div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center shrink-0">
-        <app-icon [icon]="Icon.Mail" [size]="16" class="text-secondary" />
-      </div>
-      <div class="min-w-0">
-        <p class="text-sm font-medium text-primary truncate">{{ mailBox().email }}</p>
-        <p class="text-xs text-muted mt-0.5">{{ mailBox().imapHost }}:{{ mailBox().imapPort }}</p>
-      </div>
+  <div class="flex items-center px-5 py-4 gap-3">
+
+    <!-- Icona mail -->
+    <div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center shrink-0">
+      <app-icon [icon]="Icon.Mail" [size]="16" class="text-secondary" />
     </div>
 
-    <div class="flex items-center gap-3 shrink-0 ml-4">
-      <!-- Badge stato -->
-      @if (mailBox().status === 'ACTIVE') {
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-success bg-green-50">
-          <app-icon [icon]="Icon.CheckCircle2" [size]="12" />
-          {{ t('settings.mail_boxes.status.active') }}
-        </span>
-      } @else if (mailBox().status === 'ERROR') {
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-danger bg-danger-subtle">
-          <app-icon [icon]="Icon.AlertCircle" [size]="12" />
-          {{ t('settings.mail_boxes.status.error') }}
-        </span>
-      } @else {
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-muted bg-surface">
-          <app-icon [icon]="Icon.Clock" [size]="12" />
-          {{ t('settings.mail_boxes.status.pending') }}
-        </span>
-      }
+    <!-- Click area: naviga al dettaglio -->
+    <div class="flex-1 flex items-center gap-4 min-w-0 cursor-pointer" (click)="navigateToDetail()">
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+          <p class="text-sm font-medium text-primary truncate">{{ mailBox().email }}</p>
+          @if (mailBox().status === 'SYNCING') {
+            <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-brand bg-brand/10">
+              <app-icon [icon]="Icon.RefreshCw" [size]="12" class="animate-spin" />
+              {{ t('settings.mail_boxes.status.syncing') }}
+            </span>
+          } @else if (mailBox().status === 'ACTIVE') {
+            <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-success bg-green-50">
+              <app-icon [icon]="Icon.CheckCircle2" [size]="12" />
+              {{ t('settings.mail_boxes.status.active') }}
+            </span>
+          } @else if (mailBox().status === 'ERROR') {
+            <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-danger bg-danger-subtle">
+              <app-icon [icon]="Icon.AlertCircle" [size]="12" />
+              {{ t('settings.mail_boxes.status.error') }}
+            </span>
+          } @else {
+            <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-muted bg-surface">
+              <app-icon [icon]="Icon.Clock" [size]="12" />
+              {{ t('settings.mail_boxes.status.pending') }}
+            </span>
+          }
+        </div>
+        <p class="text-xs text-muted mt-0.5">{{ mailBox().imapHost }}:{{ mailBox().imapPort }}</p>
+      </div>
 
-      <!-- Metadati ultima sync -->
-      <span class="hidden sm:flex items-center gap-1 text-xs text-muted">
+      <!-- Ultima sync -->
+      <span class="hidden sm:flex shrink-0 items-center gap-1 text-xs text-muted">
         <app-icon [icon]="Icon.Clock" [size]="12" />
         {{ formatDate(mailBox().lastSyncAt) }}
       </span>
-
-      @if (lastSyncEmails() !== null) {
-        <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-secondary bg-surface">
-          <app-icon [icon]="Icon.Mail" [size]="12" />
-          {{ lastSyncEmails() }} {{ t('settings.mail_boxes.emails_found') }}
-        </span>
-      }
-
-      <app-icon
-        [icon]="expanded() ? Icon.ChevronUp : Icon.ChevronDown"
-        [size]="16"
-        class="text-muted"
-      />
     </div>
-  </button>
 
-  <!-- Accordion body — visibile solo se espanso -->
-  @if (expanded()) {
-    <div class="border-t border-border px-5 py-4 flex flex-col gap-4">
+    <!-- Ellipsis menu — sempre visibile, fuori dal click area -->
+    <app-dropdown-menu [items]="menuItems()" />
 
-      <!-- Metadati sync (visibili anche su mobile) -->
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
-        <span class="flex items-center gap-1">
-          <app-icon [icon]="Icon.Clock" [size]="12" />
-          {{ t('settings.mail_boxes.last_sync') }} {{ formatDate(mailBox().lastSyncAt) }}
-        </span>
-        @if (lastSyncEmails() !== null) {
-          <span class="flex items-center gap-1 text-secondary font-medium">
-            <app-icon [icon]="Icon.Mail" [size]="12" />
-            {{ lastSyncEmails() }} {{ t('settings.mail_boxes.emails_found') }}
-          </span>
-        }
-        @if (mailBox().lastSyncError) {
-          <span class="text-danger truncate max-w-xs">{{ mailBox().lastSyncError }}</span>
-        }
-      </div>
-
-      <!-- Sezione filtri -->
-      <div class="border border-border rounded-lg overflow-hidden">
-        <button
-          type="button"
-          class="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-surface transition-colors"
-          (click)="toggleFilters()"
-        >
-          <span class="flex items-center gap-1.5 text-xs font-medium text-secondary">
-            <app-icon [icon]="Icon.Filter" [size]="12" />
-            {{ t('settings.mail_boxes.filters.title') }}
-            <span class="text-muted">({{ mailBox().filters.length }})</span>
-          </span>
-          <app-icon
-            [icon]="expandedFilters() ? Icon.ChevronUp : Icon.ChevronDown"
-            [size]="14"
-            class="text-muted"
-          />
-        </button>
-
-        @if (expandedFilters()) {
-          <div class="border-t border-border px-4 py-3 flex flex-col gap-2">
-
-            @if (mailBox().filters.length === 0 && !showFilterForm()) {
-              <p class="text-xs text-muted py-1">{{ t('settings.mail_boxes.filters.empty') }}</p>
-            }
-
-            @for (filter of mailBox().filters; track filter.id) {
-              <div class="flex items-center justify-between gap-3 px-3 py-2 bg-surface rounded-lg">
-                <div class="min-w-0">
-                  <span class="text-xs font-medium text-primary">{{ filter.label }}</span>
-                  <span class="text-xs text-muted ml-2">{{ filter.senderAddress }}</span>
-                  @if (filter.attachmentPattern) {
-                    <span class="text-xs text-muted ml-2 font-mono">{{ filter.attachmentPattern }}</span>
-                  }
-                </div>
-                <app-button variant="ghost" size="sm" (clicked)="filterRemoved.emit(filter.id)">
-                  <app-icon [icon]="Icon.X" [size]="12" class="text-muted" />
-                </app-button>
-              </div>
-            }
-
-            @if (showFilterForm()) {
-              <div class="border border-border rounded-lg p-3 mt-1">
-                <p class="text-xs font-semibold text-primary mb-3">{{ t('settings.mail_boxes.filters.form.title') }}</p>
-                <div class="grid grid-cols-2 gap-3">
-                  <app-input
-                    [label]="t('settings.mail_boxes.filters.form.label')"
-                    [placeholder]="t('settings.mail_boxes.filters.form.label_placeholder')"
-                    [value]="filterForm().label"
-                    (valueChange)="onFilterFieldChange('label', $event)"
-                  />
-                  <div class="flex flex-col gap-1.5">
-                    <div class="flex items-center gap-1">
-                      <span class="text-[13px] font-medium text-primary">{{ t('settings.mail_boxes.filters.form.address') }}</span>
-                      <app-info-tooltip
-                        [title]="t('settings.mail_boxes.tooltips.sender_address.title')"
-                        [description]="t('settings.mail_boxes.tooltips.sender_address.description')"
-                      />
-                    </div>
-                    <app-input
-                      type="email"
-                      [placeholder]="t('settings.mail_boxes.filters.form.address_placeholder')"
-                      [value]="filterForm().senderAddress"
-                      (valueChange)="onFilterFieldChange('senderAddress', $event)"
-                    />
-                  </div>
-                  <div class="col-span-2 flex flex-col gap-1.5">
-                    <div class="flex items-center gap-1">
-                      <span class="text-[13px] font-medium text-primary">{{ t('settings.mail_boxes.filters.form.pattern') }}</span>
-                      <app-info-tooltip
-                        [title]="t('settings.mail_boxes.tooltips.attachment_pattern.title')"
-                        [description]="t('settings.mail_boxes.tooltips.attachment_pattern.description')"
-                      />
-                    </div>
-                    <app-input
-                      [placeholder]="t('settings.mail_boxes.filters.form.pattern_placeholder')"
-                      [value]="filterForm().attachmentPattern ?? ''"
-                      (valueChange)="onFilterFieldChange('attachmentPattern', $event)"
-                    />
-                  </div>
-                </div>
-                <div class="flex gap-2 mt-3 justify-end">
-                  <app-button variant="secondary" size="sm" (clicked)="closeFilterForm()">
-                    {{ t('settings.mail_boxes.filters.form.cancel') }}
-                  </app-button>
-                  <app-button variant="primary" size="sm" [loading]="savingFilter()" (clicked)="onAddFilter()">
-                    {{ t('settings.mail_boxes.filters.form.save') }}
-                  </app-button>
-                </div>
-              </div>
-            } @else {
-              <app-button variant="secondary" size="sm" (clicked)="openFilterForm()">
-                <span class="flex items-center gap-1">
-                  <app-icon [icon]="Icon.Plus" [size]="12" />
-                  {{ t('settings.mail_boxes.filters.add') }}
-                </span>
-              </app-button>
-            }
-
-          </div>
-        }
-      </div>
-
-      <!-- Azioni -->
-      <div class="flex items-center justify-between pt-1">
-        <app-button variant="secondary" size="sm" [loading]="syncing()" (clicked)="syncRequested.emit()">
-          <span class="flex items-center gap-1.5">
-            <app-icon [icon]="Icon.RefreshCw" [size]="13" />
-            {{ t('settings.mail_boxes.sync') }}
-          </span>
-        </app-button>
-        <app-button variant="danger" size="sm" [loading]="removing()" (clicked)="removeRequested.emit()">
-          <span class="flex items-center gap-1.5">
-            <app-icon [icon]="Icon.Trash2" [size]="13" />
-            {{ t('settings.mail_boxes.remove') }}
-          </span>
-        </app-button>
-      </div>
-
-    </div>
-  }
+  </div>
 
 </div>
 </ng-container>

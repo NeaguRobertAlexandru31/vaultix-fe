@@ -39,6 +39,10 @@ export class Icon {
   static readonly Send = Icons.Send;
   static readonly XCircle = Icons.XCircle;
   static readonly Unlink2 = Icons.Unlink2;
+  static readonly FileText = Icons.FileText;
+  static readonly ExternalLink = Icons.ExternalLink;
+  static readonly Download = Icons.Download;
+  static readonly MoreHorizontal = Icons.MoreHorizontal;
 
   readonly icon = input.required<Type<LucideIconBase>>();
   readonly size = input<number>(20);

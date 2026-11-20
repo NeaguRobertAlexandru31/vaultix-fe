@@ -6,11 +6,9 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { AuthService } from '@core/services/auth';
 import { Icon } from '@shared/components/icon/icon';
 import { AppLogo } from '@shared/components/app-logo/app-logo';
-import { Button } from '@shared/components/button/button';
-
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslocoDirective, Icon, AppLogo, Button],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslocoDirective, Icon, AppLogo],
   templateUrl: './shell.html',
   styleUrl: './shell.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,6 +23,7 @@ export class Shell {
 
   readonly navItems = [
     { labelKey: 'nav.dashboard', path: '/home', icon: Icon.LayoutDashboard },
+    { labelKey: 'nav.invoices', path: '/invoices', icon: Icon.FileText },
   ];
 
   readonly allRoutes = [

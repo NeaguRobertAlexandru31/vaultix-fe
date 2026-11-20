@@ -43,6 +43,18 @@ export const routes: Routes = [
         path: 'settings',
         loadComponent: () => import('./features/settings/settings').then(m => m.Settings),
       },
+      {
+        path: 'settings/mail-boxes/:id',
+        loadComponent: () => import('./features/settings/pages/mail-box-detail/mail-box-detail').then(m => m.MailBoxDetail),
+      },
+      {
+        path: 'invoices',
+        loadComponent: () => import('./features/invoices/invoices').then(m => m.Invoices),
+      },
+      {
+        path: 'invoices/:id',
+        loadComponent: () => import('./features/invoices/pages/invoice-detail/invoice-detail').then(m => m.InvoiceDetail),
+      },
     ],
   },
 ];

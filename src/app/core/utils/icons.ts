@@ -27,4 +27,8 @@ export {
   LucideSend as Send,
   LucideXCircle as XCircle,
   LucideUnlink2 as Unlink2,
+  LucideFileText as FileText,
+  LucideExternalLink as ExternalLink,
+  LucideDownload as Download,
+  LucideMoreHorizontal as MoreHorizontal,
 } from '@lucide/angular';

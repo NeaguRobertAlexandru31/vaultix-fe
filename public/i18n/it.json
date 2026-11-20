@@ -4,7 +4,29 @@
   },
   "nav": {
     "dashboard": "Dashboard",
+    "invoices": "Fatture",
     "settings": "Impostazioni"
+  },
+  "invoices": {
+    "title": "Fatture",
+    "subtitle": "Tutti i PDF importati dalle tue caselle email.",
+    "loading": "Caricamento fatture…",
+    "download": "Scarica",
+    "detail": {
+      "back": "Torna alle fatture",
+      "loading_pdf": "Caricamento anteprima…",
+      "preview_error": "Anteprima non disponibile"
+    },
+    "empty": {
+      "title": "Nessuna fattura trovata",
+      "subtitle": "Avvia una sincronizzazione dalle configurazioni per importare i PDF."
+    },
+    "col": {
+      "filename": "File",
+      "from": "Casella",
+      "date": "Data",
+      "size": "Dimensione"
+    }
   },
   "shell": {
     "sign_out": "Esci"
@@ -72,9 +94,15 @@
       "sync": "Sincronizza",
       "remove": "Elimina",
       "last_sync": "Ultima sync:",
+      "detail": {
+        "back": "Torna alle caselle",
+        "section_info": "Informazioni casella",
+        "last_error": "Ultimo errore"
+      },
       "emails_found": "email trovate",
       "status": {
         "active": "Attiva",
+        "syncing": "Sincronizzazione…",
         "error": "Errore",
         "pending": "In attesa"
       },

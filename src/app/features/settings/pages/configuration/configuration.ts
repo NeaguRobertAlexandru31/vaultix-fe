@@ -9,7 +9,7 @@ import { AppInput } from '@shared/components/input/input';
 import { InfoTooltip } from '@shared/components/info-tooltip/info-tooltip';
 import { Modal } from '@shared/components/modal/modal';
 import { MailBoxCard } from '@shared/components/mail-box-card/mail-box-card';
-import type { CreateMailBoxDto, CreateMailBoxFilterDto } from '@core/api/vaultixAPI.schemas';
+import type { CreateMailBoxDto } from '@core/api/vaultixAPI.schemas';
 
 interface MailBoxFormErrors {
   email?: string;
@@ -138,25 +138,5 @@ export class Configuration implements OnInit {
     return this.mailBoxService.isSyncing(id);
   }
 
-  async onAddFilter(mailBoxId: string, dto: CreateMailBoxFilterDto): Promise<void> {
-    try {
-      await this.mailBoxService.addFilter(mailBoxId, dto);
-      this.toast.success(this.transloco.translate('settings.mail_boxes.toast.filter_added', { label: dto.label }));
-    } catch {
-      this.toast.error(this.transloco.translate('settings.mail_boxes.toast.filter_add_error'));
-    }
-  }
 
-  async onRemoveFilter(mailBoxId: string, filterId: string): Promise<void> {
-    try {
-      await this.mailBoxService.removeFilter(mailBoxId, filterId);
-      this.toast.success(this.transloco.translate('settings.mail_boxes.toast.filter_removed'));
-    } catch {
-      this.toast.error(this.transloco.translate('settings.mail_boxes.toast.filter_remove_error'));
-    }
-  }
-
-  isSavingFilter(mailBoxId: string): boolean {
-    return this.mailBoxService.isSavingFilter(mailBoxId);
-  }
 }

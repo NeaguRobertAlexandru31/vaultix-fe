@@ -36,12 +36,8 @@
           [mailBox]="mb"
           [syncing]="isSyncing(mb.id)"
           [removing]="removingId() === mb.id"
-          [savingFilter]="isSavingFilter(mb.id)"
-          [lastSyncEmails]="syncResults()[mb.id] ?? null"
           (syncRequested)="onSync(mb.id)"
           (removeRequested)="onRemove(mb.id)"
-          (filterAdded)="onAddFilter(mb.id, $event)"
-          (filterRemoved)="onRemoveFilter(mb.id, $event)"
         />
       }
     </div>
