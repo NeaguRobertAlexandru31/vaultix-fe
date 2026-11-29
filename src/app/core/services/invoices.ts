@@ -2,7 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { InvoicesService as InvoicesApiService } from '@core/api/invoices/invoices.service';
-import type { InvoiceEntity } from '@core/api/vaultixAPI.schemas';
+import type { InvoiceEntity, OcrResultEntity } from '@core/api/vaultixAPI.schemas';
 
 @Injectable({
   providedIn: 'root',
@@ -36,5 +36,13 @@ export class InvoicesService {
 
   isLoadingUrl(id: string): boolean {
     return this.loadingUrl()[id] ?? false;
+  }
+
+  async startScan(id: string): Promise<void> {
+    await firstValueFrom(this.invoicesApi.invoicesControllerScan(id));
+  }
+
+  async getOcr(id: string): Promise<OcrResultEntity> {
+    return firstValueFrom(this.invoicesApi.invoicesControllerGetOcr(id));
   }
 }

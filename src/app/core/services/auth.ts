@@ -38,8 +38,10 @@ export class AuthService {
     await resendSignUpCode({ username: email });
   }
 
+  // Login: Cognito gestisce l'autenticazione, poi il BE viene aggiornato con l'utente corrente.
+  // Ordine: signOut preventivo → signIn Cognito → carica utente locale → sync DB backend.
   async signIn(email: string, password: string, rememberMe = false): Promise<void> {
-    setRememberMe(rememberMe);
+    setRememberMe(rememberMe); // determina se usare localStorage (persistente) o sessionStorage
     try {
       await signOut();
     } catch {
@@ -47,7 +49,7 @@ export class AuthService {
     }
     await signIn({ username: email, password });
     await this.loadCurrentUser();
-    await this.syncWithBackend();
+    await this.syncWithBackend(); // crea il record User nel DB se è il primo login
   }
 
   async signOut(): Promise<void> {
@@ -99,6 +101,9 @@ export class AuthService {
     }
   }
 
+  // Chiamato all'avvio dell'app (APP_INITIALIZER) e dopo ogni login.
+  // Popola currentUser leggendo la sessione Cognito dal localStorage/sessionStorage.
+  // Se la sessione non esiste o è scaduta, imposta null → authGuard redirige al login.
   async loadCurrentUser(): Promise<void> {
     try {
       const user = await getCurrentUser();
@@ -139,6 +144,8 @@ export class AuthService {
     }
   }
 
+  // POST /auth/sync: crea il record User nel DB se è il primo login, aggiorna email/username altrimenti.
+  // Non bloccante: se il backend è irraggiungibile il login Cognito è già avvenuto con successo.
   private async syncWithBackend(): Promise<void> {
     try {
       await firstValueFrom(this.authApi.authControllerSync());

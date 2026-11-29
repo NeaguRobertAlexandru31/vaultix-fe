@@ -138,3 +138,25 @@ export interface InvoiceUrlEntity {
   expiresAt?: string;
 }
 
+export interface OcrFieldEntity {
+  key: string;
+  value: string;
+  /** Confidence score 0-100 */
+  confidence: number;
+}
+
+export type OcrResultEntityScanStatus = typeof OcrResultEntityScanStatus[keyof typeof OcrResultEntityScanStatus];
+
+
+export const OcrResultEntityScanStatus = {
+  PENDING: 'PENDING',
+  SCANNING: 'SCANNING',
+  DONE: 'DONE',
+  ERROR: 'ERROR',
+} as const;
+
+export interface OcrResultEntity {
+  scanStatus: OcrResultEntityScanStatus;
+  fields?: OcrFieldEntity[];
+}
+

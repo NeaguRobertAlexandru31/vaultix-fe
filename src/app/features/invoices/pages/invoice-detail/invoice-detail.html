@@ -1,16 +1,21 @@
 <ng-container *transloco="let t">
-<div class="p-6 max-w-5xl mx-auto">
+<div class="flex flex-col h-screen bg-surface">
 
-  <!-- Back + header -->
-  <div class="flex items-center justify-between mb-6">
+  <!-- Top bar -->
+  <div class="flex items-center justify-between px-6 py-3 bg-white border-b border-border shrink-0">
     <button type="button" (click)="goBack()"
       class="flex items-center gap-1.5 text-sm text-secondary hover:text-primary transition-colors">
-      <app-icon [icon]="Icon.ChevronRight" [size]="16" class="rotate-180" />
+      <app-icon [icon]="Icon.ChevronLeft" [size]="16" />
       {{ t('invoices.detail.back') }}
     </button>
 
     @if (invoice()) {
-      <app-button variant="primary" size="sm" [loading]="downloading()" (clicked)="onDownload()">
+      <div class="flex items-center gap-2">
+        <span class="text-sm font-medium text-primary truncate max-w-xs">{{ invoice()!.filename }}</span>
+        <span class="text-xs text-muted">·</span>
+        <span class="text-xs text-secondary">{{ formatSize(invoice()!.sizeBytes) }}</span>
+      </div>
+      <app-button variant="secondary" size="sm" [loading]="downloading()" (clicked)="onDownload()">
         <span class="flex items-center gap-1.5">
           <app-icon [icon]="Icon.Download" [size]="14" />
           {{ t('invoices.download') }}
@@ -19,65 +24,130 @@
     }
   </div>
 
-  <!-- Loading invoice -->
   @if (!invoice()) {
-    <div class="flex items-center justify-center py-20 text-muted text-sm gap-2">
+    <div class="flex items-center justify-center flex-1 text-muted text-sm gap-2">
       <app-icon [icon]="Icon.RefreshCw" [size]="16" class="animate-spin" />
       {{ t('invoices.loading') }}
     </div>
 
   } @else {
-    <!-- Meta card -->
-    <div class="bg-white border border-border rounded-xl p-5 mb-5">
-      <div class="flex items-start gap-4">
-        <div class="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center shrink-0">
-          <app-icon [icon]="Icon.FileText" [size]="20" class="text-red-400" />
+    <!-- Split layout -->
+    <div class="flex flex-1 overflow-hidden">
+
+      <!-- Left — PDF viewer (60%) -->
+      <div class="w-[60%] flex flex-col border-r border-border overflow-hidden">
+        @if (loadingPdf()) {
+          <div class="flex items-center justify-center flex-1 gap-2 text-muted text-sm">
+            <app-icon [icon]="Icon.RefreshCw" [size]="16" class="animate-spin" />
+            {{ t('invoices.detail.loading_pdf') }}
+          </div>
+        } @else if (pdfUrl()) {
+          <app-pdf-viewer [url]="pdfUrl()!" class="flex flex-col flex-1 overflow-hidden" />
+        } @else {
+          <div class="flex flex-col items-center justify-center flex-1 gap-3 text-muted text-sm">
+            <app-icon [icon]="Icon.FileText" [size]="32" />
+            <p>{{ t('invoices.detail.preview_error') }}</p>
+          </div>
+        }
+      </div>
+
+      <!-- Right — OCR box (40%) -->
+      <div class="w-[40%] flex flex-col overflow-hidden bg-white">
+
+        <!-- OCR header -->
+        <div class="flex items-center justify-between px-5 py-3 border-b border-border shrink-0">
+          <div class="flex items-center gap-2">
+            <app-icon [icon]="Icon.ScanLine" [size]="16" class="text-secondary" />
+            <span class="text-sm font-semibold text-primary">Campi estratti</span>
+          </div>
+
+          @if (isScanning()) {
+            <div class="flex items-center gap-1.5 text-xs text-secondary">
+              <app-icon [icon]="Icon.RefreshCw" [size]="13" class="animate-spin" />
+              Scansione in corso…
+            </div>
+          }
+
+          @if (isDone()) {
+            <span class="text-xs text-success flex items-center gap-1">
+              <app-icon [icon]="Icon.CircleCheck" [size]="13" />
+              Completata
+            </span>
+          }
+
+          @if (isError()) {
+            <span class="text-xs text-danger flex items-center gap-1">
+              <app-icon [icon]="Icon.AlertCircle" [size]="13" />
+              Errore
+            </span>
+          }
         </div>
-        <div class="flex-1 min-w-0">
-          <p class="text-sm font-semibold text-primary truncate">{{ invoice()!.filename }}</p>
-          <p class="text-xs text-secondary mt-0.5 truncate">{{ invoice()!.subject }}</p>
+
+        <!-- OCR fields -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 flex flex-col gap-3">
+
+          @if (scanStatus() === 'PENDING') {
+            <div class="flex flex-col items-center justify-center h-full gap-3 text-center">
+              <div class="w-10 h-10 rounded-xl bg-surface flex items-center justify-center">
+                <app-icon [icon]="Icon.RefreshCw" [size]="20" class="text-muted animate-spin" />
+              </div>
+              <p class="text-sm text-secondary">Avvio scansione…</p>
+            </div>
+          }
+
+          @if (isScanning()) {
+            @for (_ of [1,2,3,4,5,6]; track $index) {
+              <div class="animate-pulse">
+                <div class="h-3 w-24 bg-border rounded mb-2"></div>
+                <div class="h-9 w-full bg-surface rounded-lg border border-border"></div>
+              </div>
+            }
+          }
+
+          @if (isDone()) {
+            @for (field of ocrFields(); track field.key) {
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-xs text-secondary font-medium">{{ field.key }}</label>
+                  <div class="flex items-center gap-1">
+                    @for (dot of confidenceDots(field.confidence); track $index) {
+                      <span class="w-1.5 h-1.5 rounded-full"
+                        [class]="dot ? confidenceClass(field.confidence).replace('text-', 'bg-') : 'bg-border'">
+                      </span>
+                    }
+                    <span class="text-[10px] ml-0.5" [class]="confidenceClass(field.confidence)">
+                      {{ field.confidence }}%
+                    </span>
+                  </div>
+                </div>
+                <div class="w-full px-3 py-2 rounded-lg border text-sm text-primary bg-surface"
+                  [class]="field.confidence < 70 ? 'border-danger/40 bg-red-50' : 'border-border'">
+                  {{ field.value }}
+                </div>
+              </div>
+            }
+
+            @if (ocrFields().length === 0) {
+              <div class="flex flex-col items-center justify-center h-full gap-2 text-center">
+                <app-icon [icon]="Icon.FileText" [size]="24" class="text-muted" />
+                <p class="text-sm text-secondary">Nessun campo estratto.</p>
+              </div>
+            }
+          }
+
+          @if (isError()) {
+            <div class="flex flex-col items-center justify-center h-full gap-3 text-center">
+              <app-icon [icon]="Icon.AlertCircle" [size]="24" class="text-danger" />
+              <p class="text-sm text-secondary">La scansione ha riscontrato un errore.</p>
+              <app-button variant="secondary" size="sm" [loading]="scanning()" (clicked)="onStartScan()">
+                Riprova
+              </app-button>
+            </div>
+          }
+
         </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-4 mt-5 pt-4 border-t border-border">
-        <div>
-          <p class="text-xs text-muted mb-0.5">{{ t('invoices.col.from') }}</p>
-          <p class="text-sm text-primary truncate">{{ invoice()!.mailBoxEmail }}</p>
-          <p class="text-xs text-secondary truncate">{{ invoice()!.rawFrom }}</p>
-        </div>
-        <div>
-          <p class="text-xs text-muted mb-0.5">{{ t('invoices.col.date') }}</p>
-          <p class="text-sm text-primary">{{ formatDate(invoice()!.sentAt) }}</p>
-        </div>
-        <div>
-          <p class="text-xs text-muted mb-0.5">{{ t('invoices.col.size') }}</p>
-          <p class="text-sm text-primary">{{ formatSize(invoice()!.sizeBytes) }}</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- PDF preview -->
-    <div class="bg-white border border-border rounded-xl overflow-hidden" style="height: 72vh;">
-      @if (loadingPdf()) {
-        <div class="flex items-center justify-center h-full text-muted text-sm gap-2">
-          <app-icon [icon]="Icon.RefreshCw" [size]="16" class="animate-spin" />
-          {{ t('invoices.detail.loading_pdf') }}
-        </div>
-      } @else if (safePdfUrl()) {
-        <iframe
-          [src]="safePdfUrl()!"
-          class="w-full h-full border-0"
-          type="application/pdf"
-        ></iframe>
-      } @else {
-        <div class="flex flex-col items-center justify-center h-full text-muted text-sm gap-3">
-          <app-icon [icon]="Icon.FileText" [size]="32" />
-          <p>{{ t('invoices.detail.preview_error') }}</p>
-          <app-button variant="secondary" size="sm" [loading]="downloading()" (clicked)="onDownload()">
-            {{ t('invoices.download') }}
-          </app-button>
-        </div>
-      }
     </div>
   }
 

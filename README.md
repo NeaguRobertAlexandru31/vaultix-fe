@@ -61,30 +61,49 @@ npm test         # unit test con Vitest
 src/
 ├── app/
 │   ├── core/
-│   │   ├── guards/          # auth-guard, public-guard
-│   │   ├── interceptors/    # auth-interceptor (JWT)
-│   │   ├── models/          # interfacce TypeScript
-│   │   ├── services/        # auth, transloco-loader
+│   │   ├── api/             # generato da Orval — non modificare a mano
+│   │   │   ├── auth/        # authControllerSync, me, profile, telegram
+│   │   │   ├── invoices/    # invoicesControllerFindAll, getUrl, scan, getOcr
+│   │   │   ├── mail-boxes/  # mailBoxControllerCreate, findAll, remove, addFilter, removeFilter
+│   │   │   ├── sync/        # syncControllerSync, status
+│   │   │   └── vaultixAPI.schemas.ts  # tipi TypeScript — fonte di verità
+│   │   ├── guards/          # auth-guard (protegge route private), public-guard (redirect se loggato)
+│   │   ├── interceptors/    # auth-interceptor — aggiunge JWT, gestisce 401 + refresh
+│   │   ├── models/          # AuthUser, AuthTokens, CognitoError
+│   │   ├── services/        # auth, mail-box, invoices, toast — logica applicativa con Signals
 │   │   └── utils/
-│   │       ├── icons.ts     # registro centralizzato icone Lucide
-│   │       └── ...
+│   │       ├── icons.ts         # registro centralizzato icone Lucide
+│   │       ├── amplify.config.ts  # configurazione Cognito + remember me
+│   │       └── cognito-errors.ts  # mapping errori Cognito → chiavi i18n
 │   ├── shared/
-│   │   ├── components/
-│   │   │   ├── button/      # <app-button> — bottone riusabile (mai <button> nativo)
-│   │   │   ├── input/       # <app-input> — input testo/email/password
-│   │   │   ├── icon/        # <app-icon> — wrapper icone Lucide
-│   │   │   └── app-logo/    # <app-logo> — logo riusabile
-│   │   └── directives/
+│   │   └── components/
+│   │       ├── button/          # <app-button> — mai <button> nativo nei template feature
+│   │       ├── input/           # <app-input> — input testo/email/password/number
+│   │       ├── icon/            # <app-icon> — wrapper icone Lucide
+│   │       ├── app-logo/        # <app-logo> — logo riusabile
+│   │       ├── modal/           # <app-modal> — dialog con confirm/cancel
+│   │       ├── dropdown-menu/   # <app-dropdown-menu> — menu contestuale
+│   │       ├── mail-box-card/   # <app-mail-box-card> — card casella IMAP
+│   │       ├── pdf-viewer/      # <app-pdf-viewer> — visualizzatore PDF con pdf.js
+│   │       ├── toast-container/ # <app-toast-container> — notifiche toast
+│   │       ├── info-tooltip/    # <app-info-tooltip> — tooltip con immagine
+│   │       └── tooltip/         # <app-tooltip> — tooltip semplice
 │   ├── features/
-│   │   ├── auth/
-│   │   │   └── pages/       # login, register, confirm-email, forgot-password, reset-password
-│   │   └── home/
+│   │   ├── auth/pages/      # login, register, confirm-email, forgot-password, reset-password
+│   │   ├── home/            # pagina home (placeholder)
+│   │   ├── invoices/        # lista fatture + invoice-detail (PDF viewer + OCR)
+│   │   ├── settings/        # tab profile (Telegram, notifiche) + configuration (caselle IMAP)
+│   │   │   └── pages/
+│   │   │       ├── profile/          # profilo utente, Telegram QR, notifiche
+│   │   │       ├── configuration/    # gestione caselle IMAP
+│   │   │       └── mail-box-detail/  # dettaglio casella + filtri sender
+│   │   └── shell/           # layout principale: sidebar + topbar + router-outlet
 │   ├── store/
-│   └── environments/        # generati da script
+│   └── environments/        # generati da scripts/generate-env.sh — non committare
 ├── public/
 │   └── i18n/                # it.json, en.json
 api/
-└── swagger.yaml             # spec OpenAPI — sincronizzata dal BE con gen:api
+└── swagger.yaml             # spec OpenAPI — sincronizzata dal BE con npm run gen:api
 ```
 
 ---

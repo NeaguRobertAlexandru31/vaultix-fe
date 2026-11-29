@@ -24,7 +24,8 @@ import type {
 
 import type {
   InvoiceEntity,
-  InvoiceUrlEntity
+  InvoiceUrlEntity,
+  OcrResultEntity
 } from '../vaultixAPI.schemas';
 
 import type {
@@ -146,7 +147,78 @@ export class InvoicesService {
       }
     );
   }
+/**
+ * @summary Trigger OCR scan via AWS Textract for an invoice (async)
+ */
+ invoicesControllerScan<TData = void>(id: string, options?: HttpClientBodyOptions): Observable<TData>;
+ invoicesControllerScan<TData = void>(id: string, options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
+ invoicesControllerScan<TData = void>(id: string, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
+  invoicesControllerScan<TData = void>(
+    id: string, options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    if (options?.observe === 'events') {
+      return this.http.post<TData>(
+      `/api/invoices/${id}/scan`,
+      undefined,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      }
+    );
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.post<TData>(
+      `/api/invoices/${id}/scan`,
+      undefined,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      }
+    );
+    }
+
+    return this.http.post<TData>(
+      `/api/invoices/${id}/scan`,
+      undefined,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'body',
+      }
+    );
+  }
+/**
+ * @summary Get OCR scan status and extracted fields for an invoice
+ */
+ invoicesControllerGetOcr<TData = OcrResultEntity>(id: string, options?: HttpClientBodyOptions): Observable<TData>;
+ invoicesControllerGetOcr<TData = OcrResultEntity>(id: string, options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
+ invoicesControllerGetOcr<TData = OcrResultEntity>(id: string, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
+  invoicesControllerGetOcr<TData = OcrResultEntity>(
+    id: string, options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    if (options?.observe === 'events') {
+      return this.http.get<TData>(
+      `/api/invoices/${id}/ocr`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      }
+    );
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.get<TData>(
+      `/api/invoices/${id}/ocr`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      }
+    );
+    }
+
+    return this.http.get<TData>(
+      `/api/invoices/${id}/ocr`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'body',
+      }
+    );
+  }
 };
 
 export type InvoicesControllerFindAllClientResult = NonNullable<InvoiceEntity[]>
 export type InvoicesControllerGetUrlClientResult = NonNullable<InvoiceUrlEntity>
+export type InvoicesControllerScanClientResult = NonNullable<void>
+export type InvoicesControllerGetOcrClientResult = NonNullable<OcrResultEntity>

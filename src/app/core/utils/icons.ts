@@ -31,4 +31,8 @@ export {
   LucideExternalLink as ExternalLink,
   LucideDownload as Download,
   LucideMoreHorizontal as MoreHorizontal,
+  LucideZoomIn as ZoomIn,
+  LucideZoomOut as ZoomOut,
+  LucideChevronLeft as ChevronLeft,
+  LucideScanLine as ScanLine,
 } from '@lucide/angular';

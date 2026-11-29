@@ -13,7 +13,7 @@
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-2">
           <p class="text-sm font-medium text-primary truncate">{{ mailBox().email }}</p>
-          @if (mailBox().status === 'SYNCING') {
+          @if (syncing() || mailBox().status === 'SYNCING') {
             <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-brand bg-brand/10">
               <app-icon [icon]="Icon.RefreshCw" [size]="12" class="animate-spin" />
               {{ t('settings.mail_boxes.status.syncing') }}

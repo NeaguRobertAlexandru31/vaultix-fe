@@ -43,6 +43,10 @@ export class Icon {
   static readonly ExternalLink = Icons.ExternalLink;
   static readonly Download = Icons.Download;
   static readonly MoreHorizontal = Icons.MoreHorizontal;
+  static readonly ZoomIn = Icons.ZoomIn;
+  static readonly ZoomOut = Icons.ZoomOut;
+  static readonly ChevronLeft = Icons.ChevronLeft;
+  static readonly ScanLine = Icons.ScanLine;
 
   readonly icon = input.required<Type<LucideIconBase>>();
   readonly size = input<number>(20);

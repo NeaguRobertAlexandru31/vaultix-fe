@@ -22,7 +22,7 @@
           <app-icon [icon]="Icon.Mail" [size]="16" class="text-secondary" />
           <span class="text-sm font-semibold text-primary">{{ t('settings.mail_boxes.detail.section_info') }}</span>
         </div>
-        @if (mailBox()!.status === 'SYNCING') {
+        @if (syncing() || mailBox()!.status === 'SYNCING') {
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-brand bg-brand/10">
             <app-icon [icon]="Icon.RefreshCw" [size]="12" class="animate-spin" />
             {{ t('settings.mail_boxes.status.syncing') }}

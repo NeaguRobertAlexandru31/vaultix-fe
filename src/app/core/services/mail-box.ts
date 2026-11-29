@@ -20,8 +20,11 @@ export class MailBoxService {
 
   readonly mailBoxes = signal<MailBoxEntity[]>([]);
   readonly loading = signal(false);
+  // Record<mailBoxId, boolean>: traccia lo stato di sync per ogni casella individualmente
   readonly syncing = signal<Record<string, boolean>>({});
+  // Record<mailBoxId, boolean>: traccia il salvataggio filtro per casella
   readonly savingFilter = signal<Record<string, boolean>>({});
+  // Record<filterId, boolean>: traccia l'eliminazione per singolo filtro
   readonly removingFilter = signal<Record<string, boolean>>({});
   readonly syncResults = signal<Record<string, number>>({});
 
@@ -52,6 +55,7 @@ export class MailBoxService {
     try {
       const result = await firstValueFrom(this.syncApi.syncControllerSync(id));
       this.syncResults.update(s => ({ ...s, [id]: result.emailsNew ?? 0 }));
+      // Ricarica la lista dopo la sync per aggiornare status e lastSyncAt nel UI
       await this.loadMailBoxes();
       return result;
     } finally {
@@ -65,6 +69,7 @@ export class MailBoxService {
       const filter = await firstValueFrom(
         this.mailBoxesApi.mailBoxControllerAddFilter(mailBoxId, dto),
       );
+      // Aggiornamento ottimistico locale: aggiunge il filtro alla casella senza rifare GET /mail-boxes
       this.mailBoxes.update(list =>
         list.map(mb =>
           mb.id === mailBoxId ? { ...mb, filters: [...mb.filters, filter] } : mb,
@@ -81,6 +86,7 @@ export class MailBoxService {
       await firstValueFrom(
         this.mailBoxesApi.mailBoxControllerRemoveFilter(mailBoxId, filterId),
       );
+      // Aggiornamento ottimistico locale: rimuove il filtro dalla casella senza rifare GET /mail-boxes
       this.mailBoxes.update(list =>
         list.map(mb =>
           mb.id === mailBoxId
