@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 
@@ -38,12 +38,6 @@ export class MailBoxDetail implements OnInit {
     label: '',
     senderAddress: '',
     attachmentPattern: '',
-  });
-
-  readonly lastSyncEmails = computed(() => {
-    const mb = this.mailBox();
-    if (!mb) return null;
-    return this.mailBoxService.syncResults()[mb.id] ?? null;
   });
 
   async ngOnInit(): Promise<void> {

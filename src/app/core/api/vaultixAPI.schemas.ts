@@ -79,6 +79,8 @@ export interface MailBoxEntity {
   lastSyncAt?: string | null;
   /** @nullable */
   lastSyncError?: string | null;
+  emailsTotal: number;
+  lastSyncEmailsNew: number;
   filters: MailBoxFilterEntity[];
   createdAt: string;
   updatedAt: string;

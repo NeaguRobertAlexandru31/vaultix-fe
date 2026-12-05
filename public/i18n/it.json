@@ -100,6 +100,8 @@
         "last_error": "Ultimo errore"
       },
       "emails_found": "email trovate",
+      "emails_total": "email trovate (totale)",
+      "last_sync_emails_new": "nuove nell'ultima sync",
       "status": {
         "active": "Attiva",
         "syncing": "Sincronizzazione…",

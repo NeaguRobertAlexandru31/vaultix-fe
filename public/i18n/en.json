@@ -72,6 +72,8 @@
       "sync": "Sync",
       "last_sync": "Last sync:",
       "emails_found": "new emails found",
+      "emails_total": "emails found (total)",
+      "last_sync_emails_new": "new in last sync",
       "status": {
         "active": "Active",
         "error": "Error",

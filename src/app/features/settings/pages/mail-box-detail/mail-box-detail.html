@@ -59,9 +59,13 @@
           <p class="text-sm text-primary">{{ formatDate(mailBox()!.lastSyncAt) }}</p>
         </div>
         <div>
-          <p class="text-xs text-muted mb-0.5">{{ t('settings.mail_boxes.emails_found') }}</p>
-          @if (lastSyncEmails() !== null) {
-            <p class="text-sm text-primary">{{ lastSyncEmails() }}</p>
+          <p class="text-xs text-muted mb-0.5">{{ t('settings.mail_boxes.emails_total') }}</p>
+          <p class="text-sm text-primary">{{ mailBox()!.emailsTotal }}</p>
+        </div>
+        <div>
+          <p class="text-xs text-muted mb-0.5">{{ t('settings.mail_boxes.last_sync_emails_new') }}</p>
+          @if (mailBox()!.lastSyncEmailsNew > 0) {
+            <p class="text-sm text-primary">{{ mailBox()!.lastSyncEmailsNew }}</p>
           } @else {
             <p class="text-sm text-muted">—</p>
           }
